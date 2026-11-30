@@ -67,18 +67,12 @@ export function translateText(value){
  cache.set(text,result);return result;
 }
 
-export async function readLanguagePack(response){
- const buffer=await response.arrayBuffer(),bytes=new Uint8Array(buffer),stream=new Response(buffer).body;
- const gzip=bytes[0]===0x1f&&bytes[1]===0x8b;
- return new Response(gzip?stream.pipeThrough(new DecompressionStream('gzip')):stream).json();
-}
-
 async function loadEnglish(){
  if(loading)return loading;
  loading=(async()=>{
   const response=await fetch('data/locales/en.game.json.gz',{cache:'no-cache'});
   if(!response.ok)throw Error('English data could not be loaded.');
-  const payload=await readLanguagePack(response);
+  const payload=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();
   if(payload.schema!==1||payload.source.commit!==expectedCommit)throw Error('English data does not match this game snapshot.');
   game=payload.texts;names=payload.names;editorial=payload.editorial||{};
   nameReplacements=Object.entries(names).filter(([name])=>name.length>1).sort((a,b)=>b[0].length-a[0].length);
