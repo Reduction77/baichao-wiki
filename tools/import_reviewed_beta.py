@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build only the reviewed Lily and Lullaby entries from locally downloaded Nanoka JSON.
+"""Build reviewed character, weapon and Echo entries from locally downloaded Nanoka JSON.
 
 Use --source-dir with a directory containing ww__VERSION__zh/en__*.json.
 All published content is local; input digests are retained in the registry.
@@ -10,7 +10,11 @@ from sync_data import image_url
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 VERSION='3.8.1'
 CHAR_FIELDS=['id','rarity','weapon','element','tag','name','desc','icon','background','chara_info','stats','skill_trees','skill_branches','chains','ascensions']
-WEAPON_FIELDS=['id','rarity','type','name','desc','icon','stats','effect','effect_name','param','ascensions']
+WEAPON_FIELDS=['id','rarity','type','name','desc','icon','stats','effect','effect_name','param','ascensions','skin']
+ECHO_FIELDS=['id','rarity','name','icon','code','type','intensity','intensity_code','place','skill','group','phantom']
+FIELDS={'character':CHAR_FIELDS,'weapon':WEAPON_FIELDS,'echo':ECHO_FIELDS}
+def reviewed_entries(version):
+ return json.loads((ROOT/'tools/data/reviewed-beta.json').read_text(encoding='utf-8'))[version]
 INFO=['birth','sex','country','influence','cv_name_cn','cv_name_jp','cv_name_en','cv_name_ko']
 DISPLAY_SKILL=['name','desc','param','simple_desc','simple_param','icon','type','level','consume']
 
@@ -20,20 +24,20 @@ def write(path,data):
 def main():
  global VERSION
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--source-dir',type=pathlib.Path,required=True);ap.add_argument('--retry-missing-images',action='store_true');ap.add_argument('--version',default=VERSION);ap.add_argument('--manifest',type=pathlib.Path);args=ap.parse_args()
- if not re.fullmatch(r'3\.\d+\.\d+',args.version):raise ValueError('Expected a version such as 3.8.3')
+ if not re.fullmatch(r'\d+\.\d+\.\d+',args.version):raise ValueError('Expected a three-part game version')
  VERSION=args.version
- manifest=json.loads(args.manifest.read_text(encoding='utf-8'))['ww'] if args.manifest else None
+ manifest=json.loads(args.manifest.read_text(encoding='utf-8-sig'))['ww'] if args.manifest else None
  if manifest and VERSION not in manifest['available']:raise ValueError('Requested version not available in source manifest')
  web=ROOT/'web';meta=json.loads((web/'data/index.json').read_text(encoding='utf-8'));folder=web/'data'/meta['snapshot'];digests={}
  def read(kind,ident=None,locale='zh'):
   tail=f'{kind}__{ident}' if ident else kind;path=args.source_dir/f'ww__{VERSION}__{locale}__{tail}.json';body=path.read_bytes()
   url=f'https://static.nanoka.cc/ww/{VERSION}/{locale}/{kind}'+(f'/{ident}' if ident else '')+'.json'
   digests[url]=hashlib.sha256(body).hexdigest();return json.loads(body)
- live={kind:json.loads((folder/(kind+'.json')).read_text(encoding='utf-8')) for kind in ['character','weapon']}
+ live={kind:json.loads((folder/(kind+'.json')).read_text(encoding='utf-8')) for kind in FIELDS}
  item_languages={locale:read('item',locale=locale) for locale in ['zh','en']}
  records={};texts={};names={};inline={}
  def prepare(kind,ident,locale):
-  raw=read(kind,ident,locale);d={key:copy.deepcopy(raw[key]) for key in (CHAR_FIELDS if kind=='character' else WEAPON_FIELDS) if key in raw}
+  raw=read(kind,ident,locale);d={key:copy.deepcopy(raw[key]) for key in FIELDS[kind] if key in raw}
   if str(raw.get('id'))!=ident:raise ValueError('Version entry ID mismatch')
   if kind=='character':
    d['chara_info']={key:raw.get('chara_info',{}).get(key,'') for key in INFO}
@@ -42,6 +46,9 @@ def main():
    if ident=='1512':
     # Some source revisions still use Ciaccona's portrait for Lily.
     if 'xiakong' in d.get('background','').lower():d['background']='';d['artworkPending']=True
+  elif kind=='echo':
+   d['skill']={key:value for key,value in d['skill'].items() if key in ('desc','simple_desc','param','icon')}
+   if d['name']=='Stay tuned':d['name']=('名称待公开 · ' if locale=='zh' else 'Name pending · ')+ident
   else:
    # Lullaby's supplied icon is Mirage, a different weapon.
    if ident=='21030076' and '21030056' in d.get('icon',''):d['icon']='';d['artworkPending']=True
@@ -65,22 +72,22 @@ def main():
    for key in zh.keys()&en.keys():pairs(zh[key],en[key])
   elif isinstance(zh,list) and isinstance(en,list):
    for a,b in zip(zh,en):pairs(a,b)
- for kind,ids in [('character',['1512']),('weapon',['21030076'])]:
+ for kind,ids in reviewed_entries(VERSION).items():
   records[kind]={}
   for ident in ids:
    # Pair original row keys before selected live rows are merged/reordered.
-   pairs(read(kind,ident,'zh'),read(kind,ident,'en'))
    zh=prepare(kind,ident,'zh');en=prepare(kind,ident,'en');pairs(zh,en);names[zh['name']]=en['name']
    for value in zh.get('chara_info',{}).values():
     if value in texts:inline[value]=texts[value]
    records[kind][ident]=zh
  known_images={}
- for path in [folder/'images.json',web/'assets/character-icons.json',web/'assets/pilot/images.json']:
+ for path in [folder/'images.json',web/'assets/character-icons.json',web/'assets/pilot/images.json',web/'assets/github-images.json']:
   if path.exists():known_images.update(json.loads(path.read_text(encoding='utf-8')))
  refs=set()
  for entries in records.values():
   for d in entries.values():
    refs.update([d.get('icon'),d.get('background')]);refs.update(n['skill'].get('icon') for n in d.get('skill_trees',{}).values());refs.update(c.get('icon') for c in d.get('chains',{}).values());refs.update(c.get('icon') for c in d['source_items'].values())
+   if isinstance(d.get('phantom'),dict):refs.add(d['phantom'].get('icon'))
  registry=json.loads((web/'data/beta/index.json').read_text(encoding='utf-8'))
  unavailable={url for v in registry.get('versions',[]) if v['gameVersion']==VERSION for url in v.get('missingImages',[])}
  images={};missing=[]
@@ -102,8 +109,6 @@ def main():
  for entries in records.values():
   for d in entries.values():
    if any(image_url(d.get(key)) in unavailable_now for key in ['icon','background']):d['artworkPending']=True
- for kind,ident in [('character','1312'),('weapon','21020107')]:
-  (web/f'data/beta/{VERSION}/{kind}/{ident}.json').unlink(missing_ok=True)
  for kind,entries in records.items():
   for ident,d in entries.items():
    d['versionSource']={'name':'nanoka','version':VERSION,'url':f'https://ww.nanoka.cc/{kind}/{ident}'}
@@ -115,9 +120,11 @@ def main():
    item={**live[kind].get(ident,{}),'zh':d['name'],'en':names[d['name']],'name':d['name'],'icon':d.get('icon',''),'rank':d['rarity']}
    for key in ['element','weapon','type']:
     if key in d:item[key]=d[key]
+   if kind=='echo':item.update(intensity=d['intensity_code'],group=list(d['group']))
    indexes[kind][ident]=item
  language_file=f'data/beta/{VERSION}/en.texts.json';write(web/language_file,{'texts':texts,'names':names,'inline':inline,'source':'nanoka','version':VERSION})
- info={'gameVersion':VERSION,'channel':'beta','directory':f'data/beta/{VERSION}/','source':f'https://static.nanoka.cc/ww/{VERSION}/','characters':list(records['character']),'weapons':list(records['weapon']),'echoes':[],'index':indexes['character'],'weaponIndex':indexes['weapon'],'images':images,'missingImages':sorted(missing),'languageFile':language_file,'inputSha256':digests}
+ info={'gameVersion':VERSION,'channel':'beta','directory':f'data/beta/{VERSION}/','source':f'https://static.nanoka.cc/ww/{VERSION}/','characters':list(records['character']),'weapons':list(records['weapon']),'echoes':list(records.get('echo',{})),'index':indexes['character'],'weaponIndex':indexes['weapon'],'echoIndex':indexes.get('echo',{}),'images':images,'missingImages':sorted(missing),'languageFile':language_file,'inputSha256':digests}
+ info['echoGroups']={key:g['name'] for d in records.get('echo',{}).values() for key,g in d['group'].items()}
  registry['checkedAt']=datetime.datetime.now(datetime.timezone.utc).isoformat();registry['versions']=[x for x in registry['versions'] if x['gameVersion']!=VERSION]+[info]
  registry['sources'][0].update({'live':manifest['live'] if manifest else registry['sources'][0]['live'],'available':manifest['available'] if manifest else list(dict.fromkeys([*registry['sources'][0]['available'],VERSION]))});write(web/'data/beta/index.json',registry)
  print('Reviewed '+VERSION+' archive:',len(records['character']),'characters,',len(records['weapon']),'weapons;',len(images),'local images;',len(missing),'unavailable images;',len(texts),'English strings')

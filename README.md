@@ -49,7 +49,7 @@ git push
 
 Actions 手动勾选 `refresh_data` 会从同一固定提交重新生成资料，**不会自动切换到上游最新提交，也不会提交回仓库**。要更新游戏版本，必须核对上游正式服状态，并同步转换脚本、版本标记、条目范围和图片覆盖，再验证发布。
 
-原 `tools/sync_data.py` 与 `tools/sync_beta.py` 保留为历史工具，不再用于正式服发布刷新。
+`tools/sync_data.py` 保留为历史工具。`tools/sync_beta.py` 用于更新已审核的预览条目。正式服继续使用固定 GitHub 提交。
 
 ## 测试服与版本对比
 
@@ -146,7 +146,9 @@ Excel 配队资料已合入上述配置：按三人角色集合合并队伍，�
 
 莉莉、安魂及 3.8 新增声骸和绮梦百合均已并入 GitHub 正式快照。锁暝与沉冥直接使用当前正式配置，旧的 `tools/data/existing-entry-completions.json` 补丁已退役并保留空结构。`web/data/beta/3.8.1/`、`3.8.3/`、`3.8.5/` 继续保存 nanoka 历史测试资料，注册表为 `web/data/beta/index.json`；正式服 3.8.0 发布后，前端自动隐藏这些测试卡片，避免与正式条目重复。
 
-维护历史测试快照时，可下载对应版本的中英文 character、weapon 与 item JSON，文件名使用 `ww__3.8.3__zh__character__1512.json` 等格式，再执行 `python3 tools/import_reviewed_beta.py --version 3.8.3 --manifest <manifest.json路径> --source-dir <下载目录>`，然后执行 `python3 tools/build_locales.py`。该历史工具仅导入审核过的两个条目，不扩展其他栏目；当前正式页面不再读取这些测试数据。
+4.0.0 预览包括安娜、露希尔、三件武器、一件投影和 22 个新声骸。声骸名称尚待公开，卡片以 ID 区分。正式服影烁者详情可打开同 ID 的预览资料查看异相。共鸣者、武器、声骸在三个图鉴中提供预览入口，配队工作台使用正式服角色名单。
+
+维护预览时，先对照 Nanoka 清单中的正式服与目标版本，核对三个图鉴的 ID 和详情字段，在 `tools/data/reviewed-beta.json` 中按版本填写审核过的 ID。运行 `python3 tools/sync_beta.py` 下载中英文资料和可用图片，再执行 `python3 tools/build_locales.py`。如果已经下载对应版本的 JSON，也可直接运行 `python3 tools/import_reviewed_beta.py --version 4.0.0 --manifest <manifest.json路径> --source-dir <下载目录>`。源文件名形如 `ww__4.0.0__zh__character__1213.json`。缺失图片记录在版本索引，下次同步时会重试。
 
 补充完成后运行 `python3 tools/build_locales.py` 并提交更新后的英文语言包。`node tools/test_reviewed_content.mjs` 检查正式条目跳转、等级/谐振切换、材料、新增声骸及已发布测试卡片的隐藏。
 

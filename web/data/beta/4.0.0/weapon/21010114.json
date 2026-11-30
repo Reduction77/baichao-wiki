@@ -1,0 +1,1625 @@
+{
+  "id": 21010114,
+  "rarity": 4,
+  "type": 1,
+  "name": "旧齿",
+  "desc": "风沙将幼犬的旧齿一同掩埋。\n卡卡罗旧时用过的武器，刀柄内侧留着新鲜的刻痕——“有仇必报”。",
+  "icon": "/Game/Aki/UI/UIResources/Common/Image/IconWeapon/T_IconWeapon21010114_UI.T_IconWeapon21010114_UI",
+  "stats": {
+    "0": {
+      "1": [
+        {
+          "name": "攻击",
+          "value": 37.0,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 270.0,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "2": [
+        {
+          "name": "攻击",
+          "value": 40.1154,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 270.0,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "3": [
+        {
+          "name": "攻击",
+          "value": 43.2345,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 270.0,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "4": [
+        {
+          "name": "攻击",
+          "value": 46.3536,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 270.0,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "5": [
+        {
+          "name": "攻击",
+          "value": 49.469,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 322.488,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "6": [
+        {
+          "name": "攻击",
+          "value": 52.5881,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 322.488,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "7": [
+        {
+          "name": "攻击",
+          "value": 55.7072,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 322.488,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "8": [
+        {
+          "name": "攻击",
+          "value": 58.8226,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 322.488,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "9": [
+        {
+          "name": "攻击",
+          "value": 61.9417,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 322.488,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "10": [
+        {
+          "name": "攻击",
+          "value": 65.0608,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 374.976,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "11": [
+        {
+          "name": "攻击",
+          "value": 68.1762,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 374.976,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "12": [
+        {
+          "name": "攻击",
+          "value": 71.2953,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 374.976,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "13": [
+        {
+          "name": "攻击",
+          "value": 74.4144,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 374.976,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "14": [
+        {
+          "name": "攻击",
+          "value": 77.5335,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 374.976,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "15": [
+        {
+          "name": "攻击",
+          "value": 80.6489,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 427.491,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "16": [
+        {
+          "name": "攻击",
+          "value": 83.768,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 427.491,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "17": [
+        {
+          "name": "攻击",
+          "value": 86.8871,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 427.491,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "18": [
+        {
+          "name": "攻击",
+          "value": 90.0025,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 427.491,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "19": [
+        {
+          "name": "攻击",
+          "value": 93.1216,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 427.491,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "20": [
+        {
+          "name": "攻击",
+          "value": 96.2407,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 479.979,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ]
+    },
+    "1": {
+      "20": [
+        {
+          "name": "攻击",
+          "value": 120.9049,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 479.979,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "21": [
+        {
+          "name": "攻击",
+          "value": 124.024,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 479.979,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "22": [
+        {
+          "name": "攻击",
+          "value": 127.1431,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 479.979,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "23": [
+        {
+          "name": "攻击",
+          "value": 130.2585,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 479.979,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "24": [
+        {
+          "name": "攻击",
+          "value": 133.3776,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 479.979,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "25": [
+        {
+          "name": "攻击",
+          "value": 136.4967,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 532.494,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "26": [
+        {
+          "name": "攻击",
+          "value": 139.6158,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 532.494,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "27": [
+        {
+          "name": "攻击",
+          "value": 142.7312,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 532.494,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "28": [
+        {
+          "name": "攻击",
+          "value": 145.8503,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 532.494,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "29": [
+        {
+          "name": "攻击",
+          "value": 148.9694,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 532.494,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "30": [
+        {
+          "name": "攻击",
+          "value": 152.0848,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 584.982,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "31": [
+        {
+          "name": "攻击",
+          "value": 155.2039,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 584.982,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "32": [
+        {
+          "name": "攻击",
+          "value": 158.323,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 584.982,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "33": [
+        {
+          "name": "攻击",
+          "value": 161.4384,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 584.982,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "34": [
+        {
+          "name": "攻击",
+          "value": 164.5575,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 584.982,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "35": [
+        {
+          "name": "攻击",
+          "value": 167.6766,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 637.497,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "36": [
+        {
+          "name": "攻击",
+          "value": 170.7957,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 637.497,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "37": [
+        {
+          "name": "攻击",
+          "value": 173.9111,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 637.497,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "38": [
+        {
+          "name": "攻击",
+          "value": 177.0302,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 637.497,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "39": [
+        {
+          "name": "攻击",
+          "value": 180.1493,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 637.497,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "40": [
+        {
+          "name": "攻击",
+          "value": 183.2647,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 689.985,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ]
+    },
+    "2": {
+      "40": [
+        {
+          "name": "攻击",
+          "value": 207.9326,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 689.985,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "41": [
+        {
+          "name": "攻击",
+          "value": 211.0517,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 689.985,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "42": [
+        {
+          "name": "攻击",
+          "value": 214.1671,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 689.985,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "43": [
+        {
+          "name": "攻击",
+          "value": 217.2862,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 689.985,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "44": [
+        {
+          "name": "攻击",
+          "value": 220.4053,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 689.985,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "45": [
+        {
+          "name": "攻击",
+          "value": 223.5207,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 742.5,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "46": [
+        {
+          "name": "攻击",
+          "value": 226.6398,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 742.5,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "47": [
+        {
+          "name": "攻击",
+          "value": 229.7589,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 742.5,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "48": [
+        {
+          "name": "攻击",
+          "value": 232.878,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 742.5,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "49": [
+        {
+          "name": "攻击",
+          "value": 235.9934,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 742.5,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "50": [
+        {
+          "name": "攻击",
+          "value": 239.1125,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 794.988,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ]
+    },
+    "3": {
+      "50": [
+        {
+          "name": "攻击",
+          "value": 263.7804,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 794.988,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "51": [
+        {
+          "name": "攻击",
+          "value": 266.8958,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 794.988,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "52": [
+        {
+          "name": "攻击",
+          "value": 270.0149,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 794.988,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "53": [
+        {
+          "name": "攻击",
+          "value": 273.134,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 794.988,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "54": [
+        {
+          "name": "攻击",
+          "value": 276.2494,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 794.988,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "55": [
+        {
+          "name": "攻击",
+          "value": 279.3685,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 847.476,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "56": [
+        {
+          "name": "攻击",
+          "value": 282.4876,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 847.476,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "57": [
+        {
+          "name": "攻击",
+          "value": 285.6067,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 847.476,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "58": [
+        {
+          "name": "攻击",
+          "value": 288.7221,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 847.476,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "59": [
+        {
+          "name": "攻击",
+          "value": 291.8412,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 847.476,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "60": [
+        {
+          "name": "攻击",
+          "value": 294.9603,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 899.991,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ]
+    },
+    "4": {
+      "60": [
+        {
+          "name": "攻击",
+          "value": 319.6245,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 899.991,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "61": [
+        {
+          "name": "攻击",
+          "value": 322.7436,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 899.991,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "62": [
+        {
+          "name": "攻击",
+          "value": 325.8627,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 899.991,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "63": [
+        {
+          "name": "攻击",
+          "value": 328.9781,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 899.991,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "64": [
+        {
+          "name": "攻击",
+          "value": 332.0972,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 899.991,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "65": [
+        {
+          "name": "攻击",
+          "value": 335.2163,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 952.479,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "66": [
+        {
+          "name": "攻击",
+          "value": 338.3317,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 952.479,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "67": [
+        {
+          "name": "攻击",
+          "value": 341.4508,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 952.479,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "68": [
+        {
+          "name": "攻击",
+          "value": 344.5699,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 952.479,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "69": [
+        {
+          "name": "攻击",
+          "value": 347.689,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 952.479,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "70": [
+        {
+          "name": "攻击",
+          "value": 350.8044,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1004.994,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ]
+    },
+    "5": {
+      "70": [
+        {
+          "name": "攻击",
+          "value": 375.4723,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1004.994,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "71": [
+        {
+          "name": "攻击",
+          "value": 378.5914,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1004.994,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "72": [
+        {
+          "name": "攻击",
+          "value": 381.7068,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1004.994,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "73": [
+        {
+          "name": "攻击",
+          "value": 384.8259,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1004.994,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "74": [
+        {
+          "name": "攻击",
+          "value": 387.945,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1004.994,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "75": [
+        {
+          "name": "攻击",
+          "value": 391.0604,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1057.482,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "76": [
+        {
+          "name": "攻击",
+          "value": 394.1795,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1057.482,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "77": [
+        {
+          "name": "攻击",
+          "value": 397.2986,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1057.482,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "78": [
+        {
+          "name": "攻击",
+          "value": 400.414,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1057.482,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "79": [
+        {
+          "name": "攻击",
+          "value": 403.5331,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1057.482,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "80": [
+        {
+          "name": "攻击",
+          "value": 406.6522,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1109.997,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ]
+    },
+    "6": {
+      "80": [
+        {
+          "name": "攻击",
+          "value": 431.3201,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1109.997,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "81": [
+        {
+          "name": "攻击",
+          "value": 434.4355,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1109.997,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "82": [
+        {
+          "name": "攻击",
+          "value": 437.5546,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1109.997,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "83": [
+        {
+          "name": "攻击",
+          "value": 440.6737,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1109.997,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "84": [
+        {
+          "name": "攻击",
+          "value": 443.7891,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1109.997,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "85": [
+        {
+          "name": "攻击",
+          "value": 446.9082,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1162.485,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "86": [
+        {
+          "name": "攻击",
+          "value": 450.0273,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1162.485,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "87": [
+        {
+          "name": "攻击",
+          "value": 453.1427,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1162.485,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "88": [
+        {
+          "name": "攻击",
+          "value": 456.2618,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1162.485,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "89": [
+        {
+          "name": "攻击",
+          "value": 459.3809,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1162.485,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ],
+      "90": [
+        {
+          "name": "攻击",
+          "value": 462.5,
+          "is_ratio": false,
+          "is_percent": false
+        },
+        {
+          "name": "暴击",
+          "value": 1215.0,
+          "is_ratio": false,
+          "is_percent": true
+        }
+      ]
+    }
+  },
+  "effect": "共鸣解放伤害加成提升{0}。\n当装配角色为卡卡罗时：\n·造成共鸣解放伤害后，共鸣解放伤害的暴击伤害提升{1}，每{2}秒可生效{3}次，可叠加{4}层，持续{5}秒。\n·若处于无法地带，暴击提升{6}。",
+  "effect_name": "衔骨",
+  "param": [
+    [
+      "12%",
+      "15%",
+      "18%",
+      "21%",
+      "24%"
+    ],
+    [
+      "12%",
+      "15%",
+      "18%",
+      "21%",
+      "24%"
+    ],
+    [
+      "0.5",
+      "0.5",
+      "0.5",
+      "0.5",
+      "0.5"
+    ],
+    [
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    [
+      "3",
+      "3",
+      "3",
+      "3",
+      "3"
+    ],
+    [
+      "30",
+      "30",
+      "30",
+      "30",
+      "30"
+    ],
+    [
+      "100%",
+      "100%",
+      "100%",
+      "100%",
+      "100%"
+    ]
+  ],
+  "ascensions": {
+    "0": [
+      {
+        "key": 41100101,
+        "value": 5
+      },
+      {
+        "key": 2,
+        "value": 8000
+      }
+    ],
+    "1": [
+      {
+        "key": 43022041,
+        "value": 5
+      },
+      {
+        "key": 41100102,
+        "value": 5
+      },
+      {
+        "key": 2,
+        "value": 16000
+      }
+    ],
+    "2": [
+      {
+        "key": 43022042,
+        "value": 7
+      },
+      {
+        "key": 41100103,
+        "value": 4
+      },
+      {
+        "key": 2,
+        "value": 32000
+      }
+    ],
+    "3": [
+      {
+        "key": 43022043,
+        "value": 5
+      },
+      {
+        "key": 41100103,
+        "value": 5
+      },
+      {
+        "key": 2,
+        "value": 48000
+      }
+    ],
+    "4": [
+      {
+        "key": 43022044,
+        "value": 7
+      },
+      {
+        "key": 41100104,
+        "value": 4
+      },
+      {
+        "key": 2,
+        "value": 64000
+      }
+    ],
+    "5": [
+      {
+        "key": 43022044,
+        "value": 10
+      },
+      {
+        "key": 41100104,
+        "value": 7
+      },
+      {
+        "key": 2,
+        "value": 96000
+      }
+    ],
+    "6": [
+      {
+        "key": 2,
+        "value": 0
+      }
+    ]
+  },
+  "source_items": {
+    "2": {
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconA/T_IconA_hsb_UI.T_IconA_hsb_UI",
+      "rank": 3,
+      "tag": [
+        "通用货币"
+      ],
+      "tagnum": [
+        2
+      ],
+      "type": 0,
+      "name": "贝币"
+    },
+    "41100101": {
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMout/T_IconMout_O_013_1_UI.T_IconMout_O_013_1_UI",
+      "rank": 2,
+      "tag": [
+        "武器与技能素材"
+      ],
+      "tagnum": [
+        13
+      ],
+      "type": 4,
+      "name": "低频战源声核"
+    },
+    "41100102": {
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMout/T_IconMout_O_013_2_UI.T_IconMout_O_013_2_UI",
+      "rank": 3,
+      "tag": [
+        "武器与技能素材"
+      ],
+      "tagnum": [
+        13
+      ],
+      "type": 4,
+      "name": "中频战源声核"
+    },
+    "41100103": {
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMout/T_IconMout_O_013_3_UI.T_IconMout_O_013_3_UI",
+      "rank": 4,
+      "tag": [
+        "武器与技能素材"
+      ],
+      "tagnum": [
+        13
+      ],
+      "type": 4,
+      "name": "高频战源声核"
+    },
+    "41100104": {
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMout/T_IconMout_O_013_4_UI.T_IconMout_O_013_4_UI",
+      "rank": 5,
+      "tag": [
+        "武器与技能素材"
+      ],
+      "tagnum": [
+        13
+      ],
+      "type": 4,
+      "name": "全频战源声核"
+    },
+    "43022041": {
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMout/T_IconMout_O_011_1_UI.T_IconMout_O_011_1_UI",
+      "rank": 2,
+      "tag": [
+        "武器与技能素材"
+      ],
+      "tagnum": [
+        42
+      ],
+      "type": 4,
+      "name": "微颤的片羽"
+    },
+    "43022042": {
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMout/T_IconMout_O_011_2_UI.T_IconMout_O_011_2_UI",
+      "rank": 3,
+      "tag": [
+        "武器与技能素材"
+      ],
+      "tagnum": [
+        42
+      ],
+      "type": 4,
+      "name": "残存的片翼"
+    },
+    "43022043": {
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMout/T_IconMout_O_011_3_UI.T_IconMout_O_011_3_UI",
+      "rank": 4,
+      "tag": [
+        "武器与技能素材"
+      ],
+      "tagnum": [
+        42
+      ],
+      "type": 4,
+      "name": "蔓延的羽簇"
+    },
+    "43022044": {
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMout/T_IconMout_O_011_4_UI.T_IconMout_O_011_4_UI",
+      "rank": 5,
+      "tag": [
+        "武器与技能素材"
+      ],
+      "tagnum": [
+        42
+      ],
+      "type": 4,
+      "name": "孽生的骸翼"
+    }
+  },
+  "artworkPending": true,
+  "versionSource": {
+    "name": "nanoka",
+    "version": "4.0.0",
+    "url": "https://ww.nanoka.cc/weapon/21010114"
+  }
+}

@@ -7,7 +7,26 @@ globalThis.fetch=async uri=>{assert(!/^https?:/.test(uri),'All runtime data stay
 await import('../web/assets/app.js');
 assert(nodes.get('main').innerHTML.indexOf('莉莉')<nodes.get('main').innerHTML.indexOf('锁暝'));
 async function open(route){location.hash=route;await win.hashchange();const html=nodes.get('main').innerHTML;assert(!html.includes('暂时无法打开资料'),route);return html;}
-let html=await open('#beta');assert(html.includes('暂无可对比的版本资料'));assert(!html.includes('#beta/1512'));assert(!html.includes('#beta-weapon/21030076'));
+let html=await open('#beta');assert(html.includes('#beta/1213?version=4.0.0'));assert(!html.includes('#beta/1512'));assert(!html.includes('#beta-weapon/21030076'));
+const archive=JSON.parse(await fs.readFile(path.join(web,'data/beta/index.json'),'utf8')).versions.find(v=>v.gameVersion==='4.0.0');
+assert.deepEqual([archive.characters.length,archive.weapons.length,archive.echoes.length],[2,4,23]);
+for(const [kind,ids,index] of [['character',archive.characters,archive.index],['weapon',archive.weapons,archive.weaponIndex],['echo',archive.echoes,archive.echoIndex]]){
+ const prefix=kind==='character'?'beta':'beta-'+kind;
+ for(const id of ids){
+  const detail=await open('#'+prefix+'/'+id+'?version=4.0.0');
+  assert(detail.includes(index[id].name)&&detail.includes('4.0.0'),id);
+  if(kind==='echo')assert(detail.includes('COST ')&&detail.includes('声骸技能'),id);
+ }
+}
+html=await open('#echo/6000197');assert(html.includes('#beta-echo/6000197?version=4.0.0'));
+html=await open('#beta-echo/6000197?version=4.0.0');assert(html.includes('<h2>异相</h2>'));
+html=await open('#echo?q=6000197');assert.equal(nodes.get('#results').innerHTML.match(/<article/g)?.length,1);
+html=await open('#echo?group=40');assert(html.includes('心怀明日之誓'));assert(nodes.get('#results').innerHTML.includes('#beta-echo/6000226?version=4.0.0'));
+for(const [kind,id,query] of [['character','1213','安娜'],['character','1513','Lucielle'],['weapon','21030086','喵呜'],['echo','6000252','6000252']]){
+ await open('#'+kind+'?q='+encodeURIComponent(query));
+ assert(nodes.get('#results').innerHTML.includes('/'+id+'?version=4.0.0'),query);
+}
+html=await open('#beta-weapon/80080010?version=4.0.0');assert(html.includes('武器投影，仅改变武器外观。'));
 html=await open('#character/1512');assert(html.includes('莉莉'));assert(html.includes('熏香绽放'));assert(html.includes('63.62%'));assert(!html.includes('版本资料 3.8.'));
 assert(html.includes('assets/github-media/4d8fe3c344ada484937b56b3.webp'));assert(html.includes('联邦城'));assert(html.includes('克洛瑞德医师联盟'));assert(!html.includes('<s>'));assert(!html.includes('</s>'));
 html=await open('#character/1211');assert(html.includes('残星会'));assert(!html.includes('<s>'));assert(!html.includes('</s>'));

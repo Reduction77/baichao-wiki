@@ -1,0 +1,81 @@
+{
+  "id": 6000233,
+  "rarity": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "name": "名称待公开 · 6000233",
+  "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31113_UI.T_IconMonsterHead_31113_UI",
+  "code": "T01-",
+  "type": "",
+  "intensity": "",
+  "intensity_code": 0,
+  "place": "",
+  "skill": {
+    "desc": "使用声骸技能，召唤爆爆飞弹犬，撞击敌人造成{0}的热熔伤害，随后造成六段{1}的热熔伤害。\n技能冷却：{2}秒",
+    "simple_desc": "召唤爆爆飞弹犬，造成热熔伤害。",
+    "param": [
+      [
+        "68.48%",
+        "6.42%",
+        "15"
+      ],
+      [
+        "82.17%",
+        "7.70%",
+        "15"
+      ],
+      [
+        "95.87%",
+        "8.98%",
+        "15"
+      ],
+      [
+        "109.56%",
+        "10.27%",
+        "15"
+      ],
+      [
+        "123.26%",
+        "11.55%",
+        "15"
+      ]
+    ],
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/MstSkill/T_MstSkil_34020_UI.T_MstSkil_34020_UI"
+  },
+  "group": {
+    "40": {
+      "id": 40,
+      "name": "心怀明日之誓",
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriCureA1.T_IconElementAttriCureA1",
+      "color": "FFFFFF00",
+      "set": {
+        "2": {
+          "desc": "治疗效果提升{0}",
+          "param": [
+            "10%"
+          ]
+        },
+        "5": {
+          "desc": "为队伍中角色提供治疗时，自身获得【薄暮】，持续{0}秒；每次扣除自身生命时，自身获得【破晓】，持续{0}秒。自身同时持有【薄暮】和【破晓】时，将移除【薄暮】和【破晓】，并根据自身每{1}共鸣效率使附近队伍中角色全属性伤害提升{2}，上限{3}，持续{4}秒。",
+          "param": [
+            "3",
+            "0.1%",
+            "0.01%",
+            "25%",
+            "30"
+          ]
+        }
+      }
+    }
+  },
+  "source_items": {},
+  "artworkPending": true,
+  "versionSource": {
+    "name": "nanoka",
+    "version": "4.0.0",
+    "url": "https://ww.nanoka.cc/echo/6000233"
+  }
+}

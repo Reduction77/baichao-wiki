@@ -7,7 +7,7 @@ export function sourcePage(report,status=null,updatedAt=''){
 }
 export function characterPage(d,{img,statPanel,materials,teamCards,teams=[],tab,skillLevel,simple,levels,version,sourceFooter,entry={},actions='',betaVersion,comparison=''}){
   const nodes=d.skill_trees;
-  const info=d.chara_info||{};const github=!!d.provenance;const isBeta=!!betaVersion;const title=d.name;const label=isBeta?'版本资料 '+betaVersion:github?'正式服 '+d.provenance.gameVersion:'正式服 '+version;const sourceTitle=github?'GITHUB 原始配置':isBeta?'VERSION ARCHIVE':'本地正式服快照';const sourceBody=github?'游戏版本 '+d.provenance.gameVersion+' · 资源修订 '+d.provenance.resourceVersion:isBeta?'此处展示对应版本的资料，具体效果以官方正式发布为准。':'技能、属性与材料来自本站保存的资料。';
+  const info=d.chara_info||{};const github=!!d.provenance;const isBeta=!!betaVersion;const title=d.name;const label=isBeta?'版本资料 '+betaVersion+' · 预览':github?'正式服 '+d.provenance.gameVersion:'正式服 '+version;const sourceTitle=github?'GITHUB 原始配置':isBeta?'VERSION ARCHIVE':'本地正式服快照';const sourceBody=github?'游戏版本 '+d.provenance.gameVersion+' · 资源修订 '+d.provenance.resourceVersion:isBeta?'此处展示对应版本的资料，具体效果以官方正式发布为准。':'技能、属性与材料来自本站保存的资料。';
   const children=id=>{const found=[];function walk(key){for(const [i,n] of Object.entries(nodes))if(n.parent_nodes.includes(Number(key))){found.push(n);walk(i);}}walk(id);return found;};
   const nodeHtml=n=>`<div class="attribute-node">${img(n.skill.icon,n.skill.name)}<div><strong>${esc(n.skill.name)}</strong><p>${rich(n.skill.desc,n.skill.param)}</p></div></div>`;
   const options=level=>Array.from({length:10},(_,i)=>`<option value="${i+1}" ${i+1===level?'selected':''}>${i+1}</option>`).join('');

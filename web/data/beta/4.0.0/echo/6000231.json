@@ -1,0 +1,80 @@
+{
+  "id": 6000231,
+  "rarity": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "name": "名称待公开 · 6000231",
+  "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31111_UI.T_IconMonsterHead_31111_UI",
+  "code": "T01-",
+  "type": "",
+  "intensity": "",
+  "intensity_code": 0,
+  "place": "",
+  "skill": {
+    "desc": "使用声骸技能，召唤雷迪欧LDR600·破损，攻击敌人造成一段{0}和一段{1}的导电伤害。\n技能冷却：{2}秒",
+    "simple_desc": "召唤雷迪欧LDR600·破损，造成导电伤害。",
+    "param": [
+      [
+        "28.80%",
+        "43.20%",
+        "8"
+      ],
+      [
+        "34.56%",
+        "51.84%",
+        "8"
+      ],
+      [
+        "40.32%",
+        "60.48%",
+        "8"
+      ],
+      [
+        "46.08%",
+        "69.12%",
+        "8"
+      ],
+      [
+        "51.84%",
+        "77.76%",
+        "8"
+      ]
+    ],
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/MstSkill/T_MstSkil_34020_UI.T_MstSkil_34020_UI"
+  },
+  "group": {
+    "39": {
+      "id": 39,
+      "name": "血棘权欲之路",
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriFireA3.T_IconElementAttriFireA3",
+      "color": "FFFFFF00",
+      "set": {
+        "2": {
+          "desc": "热熔伤害提升{0}",
+          "param": [
+            "10%"
+          ]
+        },
+        "5": {
+          "desc": "角色为自身提供治疗时，获得【止战】，持续{0}秒；角色为敌人添加【恒谐·偏移】时，自身获得【强欲】，持续{1}秒。自身同时持有【止战】和【强欲】时，施放延奏技能后，将移除【止战】和【强欲】，使下一个变奏技能登场的角色攻击提升{2}，持续{3}秒，若切换至其他角色则该效果提前结束。",
+          "param": [
+            "10",
+            "10",
+            "40%",
+            "15"
+          ]
+        }
+      }
+    }
+  },
+  "source_items": {},
+  "artworkPending": true,
+  "versionSource": {
+    "name": "nanoka",
+    "version": "4.0.0",
+    "url": "https://ww.nanoka.cc/echo/6000231"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": 6000235,
+  "rarity": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "name": "名称待公开 · 6000235",
+  "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32073_UI.T_IconMonsterHead_32073_UI",
+  "code": "T01-",
+  "type": "",
+  "intensity": "",
+  "intensity_code": 1,
+  "place": "",
+  "skill": {
+    "desc": "使用声骸技能，召唤沉舰圣女·破损，对敌人造成{0}的气动伤害。\n在首位装配该声骸技能时，自身气动伤害加成提升{2}，普攻伤害加成提升{3}；使用变奏技能登场时也将召唤沉舰圣女·破损，对敌人造成{1}的气动伤害。\n技能冷却：{4}秒",
+    "simple_desc": "召唤沉舰圣女·破损，造成气动伤害。\n在首位装配时，提高自身气动和普攻伤害；使用变奏技能登场时也将召唤沉舰圣女·破损，对敌人造成气动伤害。",
+    "param": [
+      [
+        "121.60%",
+        "30.40%",
+        "12.00%",
+        "12.00%",
+        "20"
+      ],
+      [
+        "145.92%",
+        "36.48%",
+        "12.00%",
+        "12.00%",
+        "20"
+      ],
+      [
+        "170.24%",
+        "42.56%",
+        "12.00%",
+        "12.00%",
+        "20"
+      ],
+      [
+        "194.56%",
+        "48.64%",
+        "12.00%",
+        "12.00%",
+        "20"
+      ],
+      [
+        "218.88%",
+        "54.72%",
+        "12.00%",
+        "12.00%",
+        "20"
+      ]
+    ],
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/MstSkill/T_MstSkil_34020_UI.T_MstSkil_34020_UI"
+  },
+  "group": {
+    "40": {
+      "id": 40,
+      "name": "心怀明日之誓",
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriCureA1.T_IconElementAttriCureA1",
+      "color": "FFFFFF00",
+      "set": {
+        "2": {
+          "desc": "治疗效果提升{0}",
+          "param": [
+            "10%"
+          ]
+        },
+        "5": {
+          "desc": "为队伍中角色提供治疗时，自身获得【薄暮】，持续{0}秒；每次扣除自身生命时，自身获得【破晓】，持续{0}秒。自身同时持有【薄暮】和【破晓】时，将移除【薄暮】和【破晓】，并根据自身每{1}共鸣效率使附近队伍中角色全属性伤害提升{2}，上限{3}，持续{4}秒。",
+          "param": [
+            "3",
+            "0.1%",
+            "0.01%",
+            "25%",
+            "30"
+          ]
+        }
+      }
+    }
+  },
+  "source_items": {},
+  "artworkPending": true,
+  "versionSource": {
+    "name": "nanoka",
+    "version": "4.0.0",
+    "url": "https://ww.nanoka.cc/echo/6000235"
+  }
+}
