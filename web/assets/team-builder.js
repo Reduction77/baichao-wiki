@@ -30,7 +30,8 @@ export function createTeamBuilder({profiles,img,teams=[],recommendations:config=
   return `<div class="tb-training"><div class="tb-training-echo"><span>声骸</span>${grade?`<b class="training-grade grade-${grade.toLowerCase()}">${grade}</b>`:''}<strong>${score}${score==='未导入'?'':' 分'}</strong></div><div class="tb-training-weapon">${esc(weapon)}${rank}</div>${inline?'':`<div class="tb-training-chain">共鸣链 ${entry.chain??'—'}</div>`}</div>`;
  }
  function chainBadge(p){const entry=trainingImport&&training?.entries?.[p.id];return entry?`<span class="tb-chain-badge" aria-label="共鸣链 ${entry.chain??'—'}">${entry.chain??'—'}链</span>`:'';}
- function trainingToolbar(){return !trainingImport?'':`<div class="training-toolbar"><span>练度资料 · 图片本地识别</span><div><button data-tb="training-import">导入练度图</button><button data-tb="training-undo" ${!storage.getItem(TRAINING_BACKUP)?'disabled':''}>撤销上次导入</button><button data-tb="training-export">备份练度与配队</button><button data-tb="training-restore">恢复备份</button></div><small>图片在浏览器本地处理，核对后才应用；暂存队伍和原有手动编辑均可继续使用。</small></div>`;}
+ function hasTrainingBackup(){try{return Boolean(storage.getItem(TRAINING_BACKUP));}catch{return false;}}
+ function trainingToolbar(){return !trainingImport?'':`<div class="training-toolbar"><span>练度资料 · 图片本地识别</span><div><button data-tb="training-import">导入练度图</button><button data-tb="training-undo" ${!hasTrainingBackup()?'disabled':''}>撤销上次导入</button><button data-tb="training-export">备份练度与配队</button><button data-tb="training-restore">恢复备份</button></div><small>图片在浏览器本地处理，核对后才应用；暂存队伍和原有手动编辑均可继续使用。</small></div>`;}
  function syncTrainingAvailability(){
   if(!trainingImport)return;training=readTraining(storage);
   if(state.matrix&&training&&training.rosterLinked!==true){try{const linked=linkTrainingAvailability(storage,STORAGE,state,profiles);state=linked.builder;training=linked.training;}catch(e){initialMessage=e.message;}}

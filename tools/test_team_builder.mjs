@@ -191,3 +191,10 @@ assert.deepEqual(JSON.parse(local.get('baichao-team-builder-training-preview-v1'
 console.log('Production training UI preserves and updates the existing Wiki storage without switching to preview storage.');
 const builderCss=await fs.readFile(new URL('assets/team-builder.css',web),'utf8');assert(/@media\(max-width:850px\)\{[^}]*\.tb-layout\{display:flex;flex-direction:column/.test(builderCss));assert(/\.tb-workspace>\.tb-current\{order:1\}/.test(builderCss));assert(/\.tb-roster\{order:2\}/.test(builderCss));
 console.log('Mobile layout keeps the current team before the character roster.');
+
+const deniedStorage={getItem(){throw new DOMException('denied','SecurityError');},setItem(){throw new DOMException('denied','SecurityError');},removeItem(){}};
+const deniedRoot=new Node(),denied=createTeamBuilder({profiles,img:()=>'',storage:deniedStorage,trainingImport:true});denied.mount(deniedRoot);
+assert(deniedRoot.innerHTML.includes('角色列表'));assert(deniedRoot.innerHTML.includes('此前保存的编队无法读取'));
+await deniedRoot.handlers.click({target:{closest:()=>({dataset:{tb:'pick',id:'1304'}})}});
+assert.deepEqual(denied.getState().draft,['1304']);assert(deniedRoot.innerHTML.includes('浏览器未允许保存'));assert(deniedRoot.innerHTML.includes('data-tb="training-undo" disabled'));
+console.log('Storage denial keeps the team builder usable in memory and disables training undo.');
