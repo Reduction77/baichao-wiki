@@ -1,11 +1,12 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {gunzipSync} from 'node:zlib';
-import {initLanguage,setLanguage,getLanguage,translateText,gameText,localizeDOM} from '../web/assets/i18n.js?v=20261103-wiki1';
+import {initLanguage,setLanguage,getLanguage,translateText,gameText,localizeDOM,readLanguagePack} from '../web/assets/i18n.js?v=20261103-wiki1';
 import {echoCost,imageLookupKey,plain,paramsAt} from '../web/assets/core.js';
 const read=async file=>JSON.parse(await fs.readFile(new URL('../web/'+file,import.meta.url)));
 const meta=await read('data/index.json'),packed=await fs.readFile(new URL('../web/data/locales/en.game.json.gz',import.meta.url)),data=JSON.parse(gunzipSync(packed));
 assert.equal(data.source.commit,meta.provenance.commit);assert(!('' in data.texts));
+const browserDecoded=await readLanguagePack(new Response(gunzipSync(packed),{headers:{'Content-Encoding':'gzip'}}));assert.equal(browserDecoded.source.commit,data.source.commit);assert.equal(browserDecoded.names['今汐'],'Jinhsi');
 let requests=0;globalThis.fetch=async url=>{assert.equal(url,'data/locales/en.game.json.gz');requests++;return new Response(packed);};
 const storage=new Map();globalThis.localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)};
 await initLanguage(meta.provenance.commit);assert.equal(getLanguage(),'zh');assert.equal(requests,0,'Chinese should not download English text');
