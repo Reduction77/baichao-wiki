@@ -2,7 +2,9 @@ import fs from 'node:fs/promises';import path from 'node:path';import assert fro
 const web=path.resolve(import.meta.dirname,'../web'),events={},win={};
 class Element{constructor(){this.innerHTML='';this.textContent='';this.value='';this.classList={toggle(){},contains(){return false;}};}setAttribute(){}}
 const nodes=new Map(['main','#results','#result-count','#sort','#group','#side-version','#detail-content'].map(k=>[k,new Element()]));
-globalThis.document={querySelector:s=>nodes.get(s)||null,querySelectorAll:()=>[],addEventListener:(n,f)=>events[n]=f};globalThis.localStorage={getItem:()=>null};globalThis.location={hash:'#home'};globalThis.window={addEventListener:(n,f)=>win[n]=f,scrollTo(){},scrollY:0};
+const storage=new Map();
+globalThis.localStorage={getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)};
+globalThis.document={querySelector:s=>nodes.get(s)||null,querySelectorAll:()=>[],addEventListener:(n,f)=>events[n]=f};globalThis.location={hash:'#home'};globalThis.window={addEventListener:(n,f)=>win[n]=f,scrollTo(){},scrollY:0};
 globalThis.fetch=async uri=>{assert(!/^https?:/.test(uri),'All runtime data stays local');return {ok:true,json:async()=>JSON.parse(await fs.readFile(path.join(web,uri),'utf8'))};};
 await import('../web/assets/app.js');
 assert(nodes.get('main').innerHTML.indexOf('莉莉')<nodes.get('main').innerHTML.indexOf('锁暝'));
@@ -27,6 +29,13 @@ for(const [kind,id,query] of [['character','1213','安娜'],['character','1513',
  assert(nodes.get('#results').innerHTML.includes('/'+id+'?version=4.0.0'),query);
 }
 html=await open('#beta-weapon/80080010?version=4.0.0');assert(html.includes('武器投影，仅改变武器外观。'));
+assert(!html.includes('data-tab="materials"'));
+html=await open('#character');assert(html.includes('正式服 3.8 · 预览 4.0.0'));
+html=await open('#beta/1213?version=4.0.0');assert(html.includes('data-fav="character:1213"'));
+assert(!html.includes('#team-builder?character=1213'));
+events.click({target:{closest:()=>({dataset:{fav:'character:1213'}})}});
+assert.deepEqual(JSON.parse(storage.get('baichao-favorites')),['character:1213']);
+html=await open('#favorites');assert(html.includes('#beta/1213?version=4.0.0'));
 html=await open('#character/1512');assert(html.includes('莉莉'));assert(html.includes('熏香绽放'));assert(html.includes('63.62%'));assert(!html.includes('版本资料 3.8.'));
 assert(html.includes('assets/github-media/4d8fe3c344ada484937b56b3.webp'));assert(html.includes('联邦城'));assert(html.includes('克洛瑞德医师联盟'));assert(!html.includes('<s>'));assert(!html.includes('</s>'));
 html=await open('#character/1211');assert(html.includes('残星会'));assert(!html.includes('<s>'));assert(!html.includes('</s>'));

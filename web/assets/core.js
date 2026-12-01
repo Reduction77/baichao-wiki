@@ -3,7 +3,13 @@ export const elements={1:'冷凝',2:'热熔',3:'导电',4:'气动',5:'衍射',6:
 export const weapons={1:'长刃',2:'迅刀',3:'佩枪',4:'臂铠',5:'音感仪'};
 export const intensities={0:'轻波级',1:'巨浪级',2:'怒涛级',3:'海啸级'};
 export function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-export function fill(value,params=[]){return gameText(String(value??'')).replace(/\{(\d+)\}/g,(m,i)=>params[Number(i)]??m);}
+export function fill(value,params=[]){
+ const text=gameText(String(value??'')).replace(/\{(\d+)\}/g,(m,i)=>params[Number(i)]??m);
+ if(!text.includes('{Cus:'))return text;
+ const amounts=new Map([...text.matchAll(/<SapTag=(\w+)>([^<]+)<\/SapTag>/g)].map(([,tag,amount])=>[tag,Number(amount)]));
+ return text.replace(/\{Cus:Sap,S=([^{}]+?) P=([^{}]+?) SapTag=(\w+)\}/g,(_,one,many,tag)=>amounts.get(tag)===1?one:many)
+  .replace(/\{Cus:Ipt,Touch=([^{}]+?) PC=([^{}]+?) Gamepad=[^{}]+\}/g,(_,touch,pc)=>globalThis.matchMedia?.('(pointer: coarse)').matches?touch:pc);
+}
 export function plain(value,params=[]){return fill(value,params).replace(/<br\s*\/?\s*>/gi,'\n').replace(/<[^>]*>/g,'').replace(/\n[ \t]*\n[ \t]*\n/g,'\n\n').trim();}
 // Normalize a game resource reference to the legacy key in images.json.
 // The URL-shaped string is an identifier only. img() resolves it to a local file;
