@@ -7,28 +7,32 @@ import re
 import subprocess
 import sys
 
-from import_reviewed_beta import ROOT, reviewed_entries
+from import_reviewed_beta import ROOT, SNAPSHOT_VERSION, reviewed_entries
 from sync_data import BASE, fetch
 
 
 def series(version):
-    if not re.fullmatch(r'\d+\.\d+(?:\.\d+)?', version):
+    if not (re.fullmatch(r'\d+\.\d+', version) or SNAPSHOT_VERSION.fullmatch(version)):
         raise ValueError(f'Invalid game version: {version}')
     return tuple(map(int, version.split('.')[:2]))
 
 
 def eligible_versions(available, live):
-    return sorted((v for v in available if re.fullmatch(r'\d+\.\d+\.\d+', v) and series(v) > series(live)),
-                  key=lambda v: tuple(map(int, v.split('.'))))
+    return sorted((v for v in available if SNAPSHOT_VERSION.fullmatch(v) and series(v) > series(live)),
+                  key=lambda v: tuple(map(int, SNAPSHOT_VERSION.fullmatch(v).groups(default='0'))))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workers', type=int, default=4, choices=range(1, 7))
+    parser.add_argument('--version', help='Import only this reviewed preview snapshot')
     args = parser.parse_args()
     manifest = fetch(BASE + '/manifest.json')
     game = manifest['ww']
-    for version in eligible_versions(game['available'], game['live']):
+    versions = eligible_versions(game['available'], game['live'])
+    if args.version and args.version not in versions:
+        parser.error('Requested version is not an available preview')
+    for version in ([args.version] if args.version else versions):
         # Resolve the reviewed IDs before writing anything for a new version.
         entries = reviewed_entries(version)
         cache = ROOT / '.cache/nanoka-review' / version

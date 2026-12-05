@@ -1,0 +1,15 @@
+{
+  "id": 80080010,
+  "rarity": 5,
+  "type": 5,
+  "name": "投影·大海的馈赠",
+  "desc": "大海是渔民的麦田，收获和希望等同。",
+  "icon": "/Game/Aki/UI/UIResources/Common/Image/IconWeapon/T_IconWeapon21050036_UI.T_IconWeapon21050036_UI",
+  "skin": true,
+  "source_items": {},
+  "versionSource": {
+    "name": "nanoka",
+    "version": "4.0.0+2",
+    "url": "https://ww.nanoka.cc/weapon/80080010"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": 6000226,
+  "rarity": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "name": "名称待公开 · 6000226",
+  "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31106_UI.T_IconMonsterHead_31106_UI",
+  "code": "T01-",
+  "type": "",
+  "intensity": "",
+  "intensity_code": 0,
+  "place": "",
+  "skill": {
+    "desc": "使用声骸技能，幻形为深掘者，冲向敌人造成{0}的冷凝伤害。\n技能冷却：{1}秒",
+    "simple_desc": "幻形为深掘者，对敌人造成冷凝伤害。",
+    "param": [
+      [
+        "114.00%",
+        "8"
+      ],
+      [
+        "136.80%",
+        "8"
+      ],
+      [
+        "159.60%",
+        "8"
+      ],
+      [
+        "182.40%",
+        "8"
+      ],
+      [
+        "205.20%",
+        "8"
+      ]
+    ],
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/MstSkill/T_MstSkil_34020_UI.T_MstSkil_34020_UI"
+  },
+  "group": {
+    "40": {
+      "id": 40,
+      "name": "心怀明日之誓",
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriCureA1.T_IconElementAttriCureA1",
+      "color": "FFFFFF00",
+      "set": {
+        "2": {
+          "desc": "治疗效果提升{0}",
+          "param": [
+            "10%"
+          ]
+        },
+        "5": {
+          "desc": "为队伍中角色提供治疗时，自身获得【薄暮】，持续{0}秒；每次扣除自身生命时，自身获得【破晓】，持续{0}秒。自身同时持有【薄暮】和【破晓】时，将移除【薄暮】和【破晓】，并根据自身每{1}共鸣效率使附近队伍中角色全属性伤害提升{2}，上限{3}，持续{4}秒。",
+          "param": [
+            "3",
+            "0.1%",
+            "0.01%",
+            "25%",
+            "30"
+          ]
+        }
+      }
+    }
+  },
+  "source_items": {},
+  "artworkPending": true,
+  "versionSource": {
+    "name": "nanoka",
+    "version": "4.0.0+2",
+    "url": "https://ww.nanoka.cc/echo/6000226"
+  }
+}

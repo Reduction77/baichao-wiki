@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {gunzipSync} from 'node:zlib';
-import {initLanguage,setLanguage,getLanguage,translateText,gameText,localizeDOM,readLanguagePack} from '../web/assets/i18n.js?v=20261103-wiki1';
+import {initLanguage,setLanguage,getLanguage,translateText,gameText,localizedPreview,localizeDOM,readLanguagePack} from '../web/assets/i18n.js?v=20261103-wiki1';
 import {echoCost,imageLookupKey,plain,paramsAt} from '../web/assets/core.js';
 const read=async file=>JSON.parse(await fs.readFile(new URL('../web/'+file,import.meta.url)));
 const meta=await read('data/index.json'),packed=await fs.readFile(new URL('../web/data/locales/en.game.json.gz',import.meta.url)),data=JSON.parse(gunzipSync(packed));
@@ -11,6 +11,10 @@ let requests=0;globalThis.fetch=async url=>{assert.equal(url,'data/locales/en.ga
 const storage=new Map();globalThis.localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)};
 await initLanguage(meta.provenance.commit);assert.equal(getLanguage(),'zh');assert.equal(requests,0,'Chinese should not download English text');
 await setLanguage('en');assert.equal(requests,1);assert.equal(storage.get('baichao-language'),'en');
+for(const [version,wording] of [['4.0.0','Dealing Resonance Liberation DMG increases'],['4.0.0+2','After dealing Resonance Liberation DMG,']]){
+ const weapon=await read(`data/beta/${version}/weapon/21010114.json`);
+ assert(plain(localizedPreview(weapon).effect,paramsAt(weapon.param,1)).includes(wording));
+}
 assert.equal(translateText('资料首页'),'Home');assert.equal(translateText('声骸图鉴'),'Echo Catalog');
 assert.equal(translateText('共 5 条 / 187 条资料'),'5 of 187 entries');
 assert.equal(translateText('选择第 2 位角色'),'Select Resonator 2');

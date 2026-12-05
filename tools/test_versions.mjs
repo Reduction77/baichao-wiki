@@ -4,6 +4,7 @@ const row=(gameVersion,channel='beta')=>({gameVersion,channel,directory:`data/be
 const registry={releasedGameVersion:'3.7.0',versions:[row('3.6.50'),row('3.7.50'),row('3.7.8','release'),row('3.8.50'),row('3.8.51'),row('3.8.0','release')]};
 assert.deepEqual(eligibleBetaVersions(registry).map(v=>v.gameVersion),['3.8.50','3.8.51']);
 assert(compareGameVersions('3.8.1','3.8.3')<0);assert(compareGameVersions('3.8.10','3.8.9')>0);assert.equal(compareGameVersions('3.8.3','3.8.3'),0);
+assert.deepEqual(eligibleBetaVersions({releasedGameVersion:'3.8',versions:['4.0.0+10','4.0.0','4.0.0+2','3.8.0+2','4.0.0+x'].map(v=>row(v))}).map(v=>v.gameVersion),['4.0.0','4.0.0+2','4.0.0+10']);
 assert.equal(betaVersionsFor(registry,'9999').length,0);
 assert.equal(eligibleBetaVersions({...registry,releasedGameVersion:'3.8.0'}).length,0);
 assert.equal(eligibleBetaVersions({...registry,releasedGameVersion:'invalid'}).length,0);

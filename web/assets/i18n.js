@@ -4,6 +4,22 @@ const STORAGE='baichao-language';
 let language='zh',game={},names={},editorial={},loading,expectedCommit='',changeHandler=()=>{};
 let phraseValues={},phrasePattern,nameReplacements=[],singleNames=[];
 const cache=new Map(),originalText=new WeakMap(),originalAttributes=new WeakMap();
+let versionOverrides={};
+const englishDetails=new WeakMap();
+export function localizedPreview(detail){
+ const overrides=versionOverrides[detail?.versionSource?.version];
+ if(language!=='en'||!overrides)return detail;
+ if(!englishDetails.has(detail)){
+  const translate=value=>{
+   if(typeof value==='string')return Object.hasOwn(overrides,value)?overrides[value]:value;
+   if(Array.isArray(value))return value.map(translate);
+   if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([key,item])=>[key,translate(item)]));
+   return value;
+  };
+  englishDetails.set(detail,translate(detail));
+ }
+ return englishDetails.get(detail);
+}
 let titleState,observer,scheduled=false;
 const chinese=/[\u3400-\u9fff]/;
 export const getLanguage=()=>language;
@@ -81,6 +97,7 @@ async function loadEnglish(){
   const payload=await readLanguagePack(response);
   if(payload.schema!==1||payload.source.commit!==expectedCommit)throw Error('English data does not match this game snapshot.');
   game=payload.texts;names=payload.names;editorial=payload.editorial||{};
+  versionOverrides=payload.versionOverrides||{};
   nameReplacements=Object.entries(names).filter(([name])=>name.length>1).sort((a,b)=>b[0].length-a[0].length);
   singleNames=Object.entries(names).filter(([name])=>name.length===1);
   phraseValues={...payload.inline,...names,...uiText,...editorial};

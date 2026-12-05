@@ -1,10 +1,14 @@
 import {esc,plain,paramsAt,rowValue,elements,weapons} from './core.js?v=20261103-wiki1';
 import {textDiff} from './text-diff.js?v=20261103-wiki1';
 import {translateText} from './i18n.js?v=20261103-wiki1';
-export function gameSeries(version){const m=String(version).match(/^(\d+)\.(\d+)(?:\.\d+)?$/);if(!m)return null;return [Number(m[1]),Number(m[2])];}
-export function compareGameVersions(a,b){return String(a).localeCompare(String(b),undefined,{numeric:true});}
+export function gameSeries(version){const m=String(version).match(/^(\d+)\.(\d+)(?:\.\d+(?:\+\d+)?)?$/);if(!m)return null;return [Number(m[1]),Number(m[2])];}
+export function compareGameVersions(a,b){
+ const left=String(a||'0').split(/[.+]/).map(Number),right=String(b||'0').split(/[.+]/).map(Number);
+ for(let i=0;i<4;i++){const delta=(left[i]||0)-(right[i]||0);if(delta)return delta;}
+ return 0;
+}
 function compareSeries(a,b){return a[0]-b[0]||a[1]-b[1];}
-export function eligibleBetaVersions(registry){const released=gameSeries(registry.releasedGameVersion);if(!released)return [];return (registry.versions||[]).filter(v=>{const s=gameSeries(v.gameVersion);return v.channel==='beta'&&s&&compareSeries(s,released)>0&&v.directory===`data/beta/${v.gameVersion}/`&&['characters','weapons','echoes'].some(k=>Array.isArray(v[k]))&&['characters','weapons','echoes'].every(k=>v[k]===undefined||Array.isArray(v[k]));}).sort((a,b)=>a.gameVersion.localeCompare(b.gameVersion,undefined,{numeric:true}));}
+export function eligibleBetaVersions(registry){const released=gameSeries(registry.releasedGameVersion);if(!released)return [];return (registry.versions||[]).filter(v=>{const s=gameSeries(v.gameVersion);return v.channel==='beta'&&s&&compareSeries(s,released)>0&&v.directory===`data/beta/${v.gameVersion}/`&&['characters','weapons','echoes'].some(k=>Array.isArray(v[k]))&&['characters','weapons','echoes'].every(k=>v[k]===undefined||Array.isArray(v[k]));}).sort((a,b)=>compareGameVersions(a.gameVersion,b.gameVersion));}
 export function betaVersionsFor(registry,id){return eligibleBetaVersions(registry).filter(v=>(v.characters||[]).map(String).includes(String(id)));}
 export function normalizeText(v){return plain(v).replace(/\s+/g,' ').trim();}
 const categories={profile:'角色档案',stats:'基础属性',skills:'技能与倍率',chains:'共鸣链',materials:'突破材料'};
@@ -52,7 +56,7 @@ export function betaCatalog(registry,img){
  const versions=eligibleBetaVersions(registry),sections=[];
  for(const [kind,plural,title] of [['character','characters','共鸣者'],['weapon','weapons','武器'],['echo','echoes','声骸']]){
   const entries=new Map();for(const v of versions)for(const id of v[plural]||[]){const d=v.indexes?.[kind]?.[id]||(kind==='character'?v.index?.[id]:v[kind+'Index']?.[id])||{};entries.set(String(id),{...d,id:String(id),version:v.gameVersion});}
-  if(entries.size)sections.push(`<div class="section-head"><h2>${title}</h2></div><div class="grid">${[...entries.values()].map(d=>`<article class="card"><a href="#${kind==='character'?'beta':'beta-'+kind}/${esc(d.id)}?version=${esc(d.version)}"><span class="badge">版本资料 ${esc(d.version)}</span><div class="card-art">${img(d.icon,d.name||d.zh||d.id)}</div><div class="card-body"><strong>${esc(d.name||d.zh||d.id)}</strong><small>版本资料 ${esc(d.version)} →</small></div></a></article>`).join('')}</div>`);
+  if(entries.size)sections.push(`<div class="section-head"><h2>${title}</h2></div><div class="grid">${[...entries.values()].map(d=>`<article class="card"><a href="#${kind==='character'?'beta':'beta-'+kind}/${esc(d.id)}?version=${encodeURIComponent(d.version)}"><span class="badge">版本资料 ${esc(d.version)}</span><div class="card-art">${img(d.icon,d.name||d.zh||d.id)}</div><div class="card-body"><strong>${esc(d.name||d.zh||d.id)}</strong><small>版本资料 ${esc(d.version)} →</small></div></a></article>`).join('')}</div>`);
  }
  return `<p class="eyebrow">VERSION ARCHIVE / COMPARISON</p><h1 class="page-title">版本资料与差异对比</h1><p class="subtext">展示已收录版本的资料差异，内容以官方正式发布为准。当前正式服：${esc(registry.releasedGameVersion)}。</p>${sections.join('')||`<div class="empty"><strong>暂无可对比的版本资料</strong>当前已收录正式服 ${esc(registry.releasedGameVersion)} 资料。</div>`}<div class="notice"><strong>资料来源与版本</strong><p>版本资料按来源与版本分别标注，具体效果以官方正式发布为准。</p></div>`;
 }

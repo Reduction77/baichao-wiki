@@ -29,10 +29,11 @@ for kind in ['character','weapon','echo']:
 for item in json.loads((folder/'sonatas.json').read_text(encoding='utf-8')).values():
     if item['name'].get('en'):names[item['name']['zh']]=item['name']['en']
 texts.update(names)
-beta_sources=[];beta_inline={}
+beta_sources=[];beta_inline={};snapshot_texts={}
 for version in json.loads((web/'data/beta/index.json').read_text(encoding='utf-8')).get('versions',[]):
     if not version.get('languageFile'):continue
     path=web/version['languageFile'];overlay=json.loads(path.read_text(encoding='utf-8'))
+    snapshot_texts[version['gameVersion']]=overlay['texts']
     for key,value in overlay['texts'].items():texts.setdefault(key,value)
     for key,value in overlay.get('names',{}).items():names.setdefault(key,value)
     beta_inline.update(overlay.get('inline',{}))
@@ -62,7 +63,10 @@ for path in sorted((folder/'character').glob('*.json')):
     for value in [detail.get('nickname'),*detail.get('chara_info',{}).values()]:
         if value and value in texts:inline[value]=texts[value]
 inline.update(beta_inline)
-payload={'schema':1,'source':{'repository':source['repository'],'commit':source['commit'],'inputSha256':hashes,'versionLocales':beta_sources},'texts':texts,'names':names,'inline':inline,'editorial':editorial}
+# A revision can change the English wording without changing the Chinese key.
+overrides={version:{zh:en for zh,en in rows.items() if texts.get(zh)!=en}
+           for version,rows in snapshot_texts.items()}
+payload={'schema':1,'source':{'repository':source['repository'],'commit':source['commit'],'inputSha256':hashes,'versionLocales':beta_sources},'texts':texts,'versionOverrides':overrides,'names':names,'inline':inline,'editorial':editorial}
 body=json.dumps(payload,ensure_ascii=False,separators=(',',':')).encode()
 dest=web/'data/locales';dest.mkdir(parents=True,exist_ok=True)
 (dest/'en.game.json.gz').write_bytes(gzip.compress(body,mtime=0))

@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "releasedGameVersion": "3.8.0",
-  "checkedAt": "2026-11-30T21:28:31.963285+00:00",
+  "checkedAt": "2026-12-05T16:56:01.763322+00:00",
   "sources": [
     {
       "url": "https://static.nanoka.cc/manifest.json",
       "live": "3.8",
       "available": [
         "3.8",
-        "4.0.0"
+        "4.0.0",
+        "4.0.0+2"
       ]
     },
     {
@@ -923,6 +924,660 @@
         "https://static.nanoka.cc/ww/4.0.0/en/echo/6000246.json": "a3b78d3bcd1cffc3870adde39e17c6d342749447142e5b0e5b8db3ebb415a2c4",
         "https://static.nanoka.cc/ww/4.0.0/zh/echo/6000252.json": "122d494fc40bbdfbac963155cbc9d648ec341d77239ed452eac014b403a414e8",
         "https://static.nanoka.cc/ww/4.0.0/en/echo/6000252.json": "6c7525aff06eba5762b0d84764b001ef3a10f099ca252d4c570b5d22e6cc3f35"
+      },
+      "echoGroups": {
+        "27": "长路启航之星",
+        "28": "斑驳粉饰之沫",
+        "30": "雪落无声之愿",
+        "40": "心怀明日之誓",
+        "39": "血棘权欲之路"
+      }
+    },
+    {
+      "gameVersion": "4.0.0+2",
+      "channel": "beta",
+      "directory": "data/beta/4.0.0+2/",
+      "source": "https://static.nanoka.cc/ww/4.0.0+2/",
+      "characters": [
+        "1213",
+        "1513"
+      ],
+      "weapons": [
+        "21010114",
+        "21030086",
+        "21050126",
+        "80080010"
+      ],
+      "echoes": [
+        "6000197",
+        "6000226",
+        "6000227",
+        "6000228",
+        "6000229",
+        "6000230",
+        "6000231",
+        "6000232",
+        "6000233",
+        "6000234",
+        "6000235",
+        "6000236",
+        "6000237",
+        "6000238",
+        "6000239",
+        "6000240",
+        "6000241",
+        "6000242",
+        "6000243",
+        "6000244",
+        "6000245",
+        "6000246",
+        "6000252"
+      ],
+      "index": {
+        "1213": {
+          "zh": "安娜",
+          "en": "Anna",
+          "name": "安娜",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_78_UI.T_IconRoleHead256_78_UI",
+          "rank": 5,
+          "element": 2,
+          "weapon": 5
+        },
+        "1513": {
+          "zh": "露希尔",
+          "en": "Lucielle",
+          "name": "露希尔",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_79_UI.T_IconRoleHead256_79_UI",
+          "rank": 5,
+          "element": 5,
+          "weapon": 3
+        }
+      },
+      "weaponIndex": {
+        "21010114": {
+          "zh": "旧齿",
+          "en": "Old Fang",
+          "name": "旧齿",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconWeapon/T_IconWeapon21010114_UI.T_IconWeapon21010114_UI",
+          "rank": 4,
+          "type": 1
+        },
+        "21030086": {
+          "zh": "喵呜",
+          "en": "Meow",
+          "name": "喵呜",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconWeapon/T_IconWeapon21030086_UI.T_IconWeapon21030086_UI",
+          "rank": 5,
+          "type": 3
+        },
+        "21050126": {
+          "zh": "魇欲",
+          "en": "Nightmare's Desire",
+          "name": "魇欲",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconWeapon/T_IconWeapon21050126_UI.T_IconWeapon21050126_UI",
+          "rank": 5,
+          "type": 5
+        },
+        "80080010": {
+          "zh": "投影·大海的馈赠",
+          "en": "Projection: Ocean's Gift",
+          "name": "投影·大海的馈赠",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconWeapon/T_IconWeapon21050036_UI.T_IconWeapon21050036_UI",
+          "rank": 5,
+          "type": 5
+        }
+      },
+      "echoIndex": {
+        "6000197": {
+          "zh": "影烁者",
+          "en": "Shadow Stepper",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31084_UI.T_IconMonsterHead_31084_UI",
+          "code": "6000197",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "intensity": 0,
+          "group": [
+            "27",
+            "28",
+            "30"
+          ],
+          "name": "影烁者",
+          "type": ""
+        },
+        "6000226": {
+          "zh": "名称待公开 · 6000226",
+          "en": "Name pending · 6000226",
+          "name": "名称待公开 · 6000226",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31106_UI.T_IconMonsterHead_31106_UI",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "",
+          "intensity": 0,
+          "group": [
+            "40"
+          ]
+        },
+        "6000227": {
+          "zh": "名称待公开 · 6000227",
+          "en": "Name pending · 6000227",
+          "name": "名称待公开 · 6000227",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31107_UI.T_IconMonsterHead_31107_UI",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "",
+          "intensity": 0,
+          "group": [
+            "39"
+          ]
+        },
+        "6000228": {
+          "zh": "名称待公开 · 6000228",
+          "en": "Name pending · 6000228",
+          "name": "名称待公开 · 6000228",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31108_UI.T_IconMonsterHead_31108_UI",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "",
+          "intensity": 0,
+          "group": [
+            "40"
+          ]
+        },
+        "6000229": {
+          "zh": "名称待公开 · 6000229",
+          "en": "Name pending · 6000229",
+          "name": "名称待公开 · 6000229",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31109_UI.T_IconMonsterHead_31109_UI",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "",
+          "intensity": 0,
+          "group": [
+            "39"
+          ]
+        },
+        "6000230": {
+          "zh": "名称待公开 · 6000230",
+          "en": "Name pending · 6000230",
+          "name": "名称待公开 · 6000230",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31110_UI.T_IconMonsterHead_31110_UI",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "",
+          "intensity": 0,
+          "group": [
+            "40"
+          ]
+        },
+        "6000231": {
+          "zh": "名称待公开 · 6000231",
+          "en": "Name pending · 6000231",
+          "name": "名称待公开 · 6000231",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31111_UI.T_IconMonsterHead_31111_UI",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "",
+          "intensity": 0,
+          "group": [
+            "39"
+          ]
+        },
+        "6000232": {
+          "zh": "名称待公开 · 6000232",
+          "en": "Name pending · 6000232",
+          "name": "名称待公开 · 6000232",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31112_UI.T_IconMonsterHead_31112_UI",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "",
+          "intensity": 0,
+          "group": [
+            "39"
+          ]
+        },
+        "6000233": {
+          "zh": "名称待公开 · 6000233",
+          "en": "Name pending · 6000233",
+          "name": "名称待公开 · 6000233",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31113_UI.T_IconMonsterHead_31113_UI",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "",
+          "intensity": 0,
+          "group": [
+            "40"
+          ]
+        },
+        "6000234": {
+          "zh": "名称待公开 · 6000234",
+          "en": "Name pending · 6000234",
+          "name": "名称待公开 · 6000234",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32072_UI.T_IconMonsterHead_32072_UI",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "",
+          "intensity": 1,
+          "group": [
+            "39"
+          ]
+        },
+        "6000235": {
+          "zh": "名称待公开 · 6000235",
+          "en": "Name pending · 6000235",
+          "name": "名称待公开 · 6000235",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32073_UI.T_IconMonsterHead_32073_UI",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "",
+          "intensity": 1,
+          "group": [
+            "40"
+          ]
+        },
+        "6000236": {
+          "zh": "名称待公开 · 6000236",
+          "en": "Name pending · 6000236",
+          "name": "名称待公开 · 6000236",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32074_UI.T_IconMonsterHead_32074_UI",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "",
+          "intensity": 1,
+          "group": [
+            "40"
+          ]
+        },
+        "6000237": {
+          "zh": "名称待公开 · 6000237",
+          "en": "Name pending · 6000237",
+          "name": "名称待公开 · 6000237",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32075_UI.T_IconMonsterHead_32075_UI",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "",
+          "intensity": 1,
+          "group": [
+            "39"
+          ]
+        },
+        "6000238": {
+          "zh": "名称待公开 · 6000238",
+          "en": "Name pending · 6000238",
+          "name": "名称待公开 · 6000238",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32076_UI.T_IconMonsterHead_32076_UI",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "",
+          "intensity": 1,
+          "group": [
+            "39"
+          ]
+        },
+        "6000239": {
+          "zh": "名称待公开 · 6000239",
+          "en": "Name pending · 6000239",
+          "name": "名称待公开 · 6000239",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32077_UI.T_IconMonsterHead_32077_UI",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "",
+          "intensity": 1,
+          "group": [
+            "39"
+          ]
+        },
+        "6000240": {
+          "zh": "名称待公开 · 6000240",
+          "en": "Name pending · 6000240",
+          "name": "名称待公开 · 6000240",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32078_UI.T_IconMonsterHead_32078_UI",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "",
+          "intensity": 1,
+          "group": [
+            "40"
+          ]
+        },
+        "6000241": {
+          "zh": "名称待公开 · 6000241",
+          "en": "Name pending · 6000241",
+          "name": "名称待公开 · 6000241",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32079_UI.T_IconMonsterHead_32079_UI",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "",
+          "intensity": 1,
+          "group": [
+            "40"
+          ]
+        },
+        "6000242": {
+          "zh": "名称待公开 · 6000242",
+          "en": "Name pending · 6000242",
+          "name": "名称待公开 · 6000242",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32080_UI.T_IconMonsterHead_32080_UI",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "",
+          "intensity": 1,
+          "group": [
+            "39"
+          ]
+        },
+        "6000243": {
+          "zh": "名称待公开 · 6000243",
+          "en": "Name pending · 6000243",
+          "name": "名称待公开 · 6000243",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34034_UI.T_IconMonsterHead_34034_UI",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "",
+          "intensity": 2,
+          "group": [
+            "40"
+          ]
+        },
+        "6000244": {
+          "zh": "名称待公开 · 6000244",
+          "en": "Name pending · 6000244",
+          "name": "名称待公开 · 6000244",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34035_UI.T_IconMonsterHead_34035_UI",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "",
+          "intensity": 2,
+          "group": [
+            "39"
+          ]
+        },
+        "6000245": {
+          "zh": "名称待公开 · 6000245",
+          "en": "Name pending · 6000245",
+          "name": "名称待公开 · 6000245",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34038_UI.T_IconMonsterHead_34038_UI",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "",
+          "intensity": 3,
+          "group": [
+            "40"
+          ]
+        },
+        "6000246": {
+          "zh": "名称待公开 · 6000246",
+          "en": "Name pending · 6000246",
+          "name": "名称待公开 · 6000246",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31114_UI.T_IconMonsterHead_31114_UI",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "",
+          "intensity": 0,
+          "group": [
+            "39"
+          ]
+        },
+        "6000252": {
+          "zh": "名称待公开 · 6000252",
+          "en": "Name pending · 6000252",
+          "name": "名称待公开 · 6000252",
+          "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32081_UI.T_IconMonsterHead_32081_UI",
+          "rank": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "",
+          "intensity": 1,
+          "group": [
+            "40"
+          ]
+        }
+      },
+      "images": {
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Atlas/SkillIcon/SkillIconAnna/SP_IconAnnaB1.webp": "data/beta/media/10968aa82b5aa4ba4528249a.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Atlas/SkillIcon/SkillIconAnna/SP_IconAnnaC1.webp": "data/beta/media/4739350c4bf04c57b05c3d07.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Atlas/SkillIcon/SkillIconAnna/SP_IconAnnaD1.webp": "data/beta/media/8caaa5142bc99f388bef5513.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Atlas/SkillIcon/SkillIconAnna/SP_IconAnnaD2.webp": "data/beta/media/e184483780f6b8b055d319c5.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Atlas/SkillIcon/SkillIconAnna/SP_IconAnnaY.webp": "data/beta/media/2cc9720a018c2720d66399de.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Atlas/SkillIcon/SkillIconAnna/SP_IconAnnaQTE.webp": "data/beta/media/f79e49b00a6f258d2df26a7b.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Atlas/SkillIcon/SkillIconAnna/SP_IconAnnaT.webp": "data/beta/media/71eca6a273b74bbe6b357989.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Atlas/SkillIcon/SkillIconLuxier/SP_IconLuxierD2.webp": "data/beta/media/0f6f8173e222c80ac642ed34.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Atlas/SkillIcon/SkillIconLuxier/SP_IconLuxierD1.webp": "data/beta/media/ca8fefc88d1eeb5ef1df5298.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Atlas/SkillIcon/SkillIconLuxier/SP_IconLuxierB1.webp": "data/beta/media/1a3a4ffee9dfb36ae5d8434a.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Atlas/SkillIcon/SkillIconLuxier/SP_IconLuxierQTE.webp": "data/beta/media/a1e54374e528124a08f1699c.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Atlas/SkillIcon/SkillIconLuxier/SP_IconLuxierC1.webp": "data/beta/media/b84b39fe963c12d46a030019.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Atlas/SkillIcon/SkillIconNor/SP_IconWeakPointBreakGun.webp": "assets/character-icons/24b5fa5ad7a3dc9cbdb2.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Atlas/SkillIcon/SkillIconNor/SP_IconNorGun.webp": "assets/character-icons/ed67f1c71ac16cfbffb1.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Atlas/SkillIcon/SkillIconNor/SP_IconNorMagic.webp": "assets/character-icons/43fb5690cf6f74e4de04.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Atlas/SkillIcon/SkillIconLuxier/SP_IconLuxierY.webp": "data/beta/media/69e5f2f58389d750c42027ab.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Atlas/SkillIcon/SkillIconLuxier/SP_IconLuxierT.webp": "data/beta/media/e68fe5f98724ad1db4098c9d.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Atlas/SkillIcon/SkillIconNor/SP_IconWeakPointBreakMagic.webp": "assets/character-icons/68ce3cb5e58456fce3d9.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconA/T_IconA_hsb_UI.webp": "data/20261013T031747-2/images/c83b5ce9db9b7ec7780984b1.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconAttribute/T_Iconpropertygreencure_UI.webp": "assets/character-icons/82854ea2c7a87626d588.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconAttribute/T_Iconpropertygreenlife_UI.webp": "assets/character-icons/63848bc6e5d26e0374bc.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconAttribute/T_Iconpropertyredattack_UI.webp": "assets/pilot/73b7a7fbe986b5f1.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconDevice/T_IconDevice_AnnaM4_UI.webp": "data/beta/media/5a0660c37f7559b6751c761b.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconDevice/T_IconDevice_AnnaM3_UI.webp": "data/beta/media/adf0f30f04fd8d1417eef998.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconDevice/T_IconDevice_AnnaM6_UI.webp": "data/beta/media/0d11e8e6b1fb20cd1495c482.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconDevice/T_IconDevice_AnnaM5_UI.webp": "data/beta/media/4fb6f1f546000b821103453a.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconDevice/T_IconDevice_AnnaM2_UI.webp": "data/beta/media/51679f61448c411b9b03bec9.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconDevice/T_IconDevice_AnnaM1_UI.webp": "data/beta/media/ac1fde7b0cc8ea9e3e483601.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconAttribute/T_Iconpropertyredbaoji_UI.webp": "assets/pilot/91d97b65e7979ea6.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_SG_31084_UI.webp": "data/beta/media/9c05849b608663395ab7316d.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31084_UI.webp": "data/20261013T031747-2/images/b5bde101d42d59d56130783d.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMout/T_IconMout_E_002_2_UI.webp": "data/20261013T031747-2/images/6929fcfba8c42a13c2c08147.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMout/T_IconMout_L_030_UI.webp": "data/20261013T031747-2/images/8e7b67a0b54674af190b100e.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMout/T_IconMout_L_031_UI.webp": "assets/github-media/4fd43940c39107b220b0.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMout/T_IconMout_O_009_1_UI.webp": "data/20261013T031747-2/images/7b0ce529ad2de37bf24a0390.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMout/T_IconMout_O_009_2_UI.webp": "data/20261013T031747-2/images/a4347462440afff0decd3973.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMout/T_IconMout_O_009_3_UI.webp": "data/20261013T031747-2/images/6b19a6f2fe7394534031621f.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMout/T_IconMout_O_009_4_UI.webp": "data/20261013T031747-2/images/9700cbb0d5e14dfdbf360fbc.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMout/T_IconMout_O_011_1_UI.webp": "data/20261013T031747-2/images/b9cfc1a1f0c285274d0ce233.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMout/T_IconMout_O_011_2_UI.webp": "data/20261013T031747-2/images/c8951b53c0396c2b5a9c8c93.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMout/T_IconMout_O_011_3_UI.webp": "data/20261013T031747-2/images/33c90f8bdd78cbb913d2c2dd.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMout/T_IconMout_O_011_4_UI.webp": "data/20261013T031747-2/images/729151a18f83ac608b8e4ae5.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMout/T_IconMout_O_012_1_UI.webp": "data/20261013T031747-2/images/f09414f74409baa517a50551.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMout/T_IconMout_O_012_2_UI.webp": "data/20261013T031747-2/images/29999573f7ee8b89afd6e181.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMout/T_IconMout_O_012_3_UI.webp": "data/20261013T031747-2/images/409b1181194e3cd6bd93487f.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMout/T_IconMout_O_012_4_UI.webp": "data/20261013T031747-2/images/af07575587708282a0378aa5.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMout/T_IconMout_O_013_1_UI.webp": "data/20261013T031747-2/images/9fcdb19a8a1d5a5cc97b0070.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMout/T_IconMout_O_013_2_UI.webp": "data/20261013T031747-2/images/06d48ccb0b56bf2575bf6da8.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMout/T_IconMout_O_013_3_UI.webp": "data/20261013T031747-2/images/eb26cb1cc591b71c3a3f0e11.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMout/T_IconMout_O_013_4_UI.webp": "data/20261013T031747-2/images/d61fb6e465ec7d3ad89f782b.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_78_UI.webp": "data/beta/media/e395c25218866bda95e9ac04.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_79_UI.webp": "data/beta/media/20a14d59a25afb122bc2b2b5.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_Anna_UI.webp": "data/beta/media/740c30d7101aea0fc2685fd8.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_LuXiEr_UI.webp": "data/beta/media/c78f2de913a52f6d1399657a.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconWeapon/T_IconWeapon21050036_UI.webp": "data/20261013T031747-2/images/eb015ccd4e76379b5bfce872.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconWup/T_IconWup_006_UI.webp": "data/20261013T031747-2/images/03d25588dc9ccdc3def0967f.webp"
+      },
+      "missingImages": [
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconDevice/T_IconDevice_LuxierM1_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconDevice/T_IconDevice_LuxierM2_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconDevice/T_IconDevice_LuxierM3_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconDevice/T_IconDevice_LuxierM4_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconDevice/T_IconDevice_LuxierM5_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconDevice/T_IconDevice_LuxierM6_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_SG_32072_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_SG_32074_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31106_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31107_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31108_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31109_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31110_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31111_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31112_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31113_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31114_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32072_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32073_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32074_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32075_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32076_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32077_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32078_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32079_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32080_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32081_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34034_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34035_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34038_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconWeapon/T_IconWeapon21010114_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconWeapon/T_IconWeapon21030086_UI.webp",
+        "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconWeapon/T_IconWeapon21050126_UI.webp"
+      ],
+      "languageFile": "data/beta/4.0.0+2/en.texts.json",
+      "inputSha256": {
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/item.json": "f872fe2f0328f3a5f12138fb48f629abff79528c8b7519bf6821083aa44eb787",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/item.json": "796b25c6fe0b026996d2d9fb7cadd4d3793303d99ff95fec594aa0d7f0629ec7",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/character/1213.json": "28e626294c8442e846d985c73ac9535da07492ac39091a26a17da24a00f9e27a",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/character/1213.json": "039e0839423c3b463b832ecc1b577b1e269eca889bcb6b7374d8d105dd595069",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/character/1513.json": "68ead28c4e768508015e176d6898c082b1f4a78ec23ccdf719ac7353bab8c2c1",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/character/1513.json": "220c56d96d9728f6d26f1a279e0d446b203e9e1b5c96fe20cc43f6b99295b4c2",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/weapon/21010114.json": "161eb5607d06843ddfdc053a513c269e301db27f874a3445015b64bbaa42091f",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/weapon/21010114.json": "f1fac31b9e58a3c4373a4dc58084cbe8c3248248e1b8de2fe710daa14b1c7cc9",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/weapon/21030086.json": "ea05dcce786df2f52dfc3959871b36155b7073584db10119d17e363ec94db901",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/weapon/21030086.json": "f67f5b94f2e3491c2cd0f743997db27ed84238a616d8b42be61513c24c931d8a",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/weapon/21050126.json": "9cbde7a9c0edf181e43539e22de3d3da412c7ac07ad0d65eea9099d1b7b38237",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/weapon/21050126.json": "0ce0f05cf532cc7d4fca40424ef58b53b7b3acae044de1e8846eb2184d7e71e9",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/weapon/80080010.json": "29fb896180d02ad517fdda0d6770c359821f7e68d0331343bf3cb0fd61d84d9f",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/weapon/80080010.json": "488f9cd2178544150d264d4ded5ad8d2ff451d1e6ff09252b3c6abfc17a94349",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000197.json": "59c5931d322a1160da3cc2cead99061a3edc1c18ce91eed84750ed674f2f6e60",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000197.json": "7b986adbd85cc271381e20ccae9746c1ec9e3e569ca18a719aa4e974ce282700",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000226.json": "5cab300828752672fea7d5070bb509a8c5b3abf384720f43588f16373081474d",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000226.json": "cfc2ae3a97cb04460b80ee23aed4906116c2082cc98a45ad40e94a55c9ffd1fc",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000227.json": "7d2d53f9a2e914109699905e29ee2307f6bbe5663f2b0a6090b326f07c71a125",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000227.json": "1fee0a5ff177a23f5fc1235a94bf8c0713fac2ecd9f24f376f2497f3a85c56f4",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000228.json": "18fe9b2e43247d71b47dae2a59efc41421af25a28b30e7973b42f1223fd9b87d",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000228.json": "351ca3d7888cf8bc8507d51897984c7518cee4d558f8296e121c4d5906f5ca65",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000229.json": "2c413c1dc99a6051e178ea6d64d1dcaf7ceaf7e6011fee5b220c86b48cd04016",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000229.json": "d9f0ac234146e44be455fa35dc03565d83a8f64721538525104e1b1a35ec9c2b",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000230.json": "19394a2b57d24a0b0fa0452b16b314782798d8b8c9aa06ba6bd336b3c1809d50",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000230.json": "ca635bae3e21057bfdde426c7815fa5536428f147c0ec4f4a94c382e523274f1",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000231.json": "e3f8a4abac746bc31c548ee114eb3bfeb2a2bb74ce5cec2c86ccde44d7a58bf2",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000231.json": "fa91219661cfb56c72e3cf401e16d7c417df3eb443950b4e5fdece5d2658be71",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000232.json": "ec3c95ece4488f52b1b89d1996d83241146b326e9bda2ccb443473fee96262b2",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000232.json": "0589ad4eba91249f97f4664f4aa98a0306fffdbebaa8d6278b2c65272165e319",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000233.json": "0c3a759d0affc842e2a78b4d153a035b8c4fcc1ae000dadc395744bbc55e5cb2",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000233.json": "707109d5af34252ac45fac367df4e85c403ebaff91129d82abec095e3efe6336",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000234.json": "bd05e01b49ec44f17f983eedf1b6ee751cf2ac006b56e967b895be6811a0a7b8",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000234.json": "8024cd204f0aae308f8b1d3e89b00a965f2fbc351d65e455de9328fd70b58ea6",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000235.json": "1ad98474ef7877076a5f4c4896c2955f95f02cdc4a20d4f6ca10e7902e5885c7",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000235.json": "3938e6295e9db4e9668923863ec61089f504f5f6947ea66fb5bc578628ba9217",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000236.json": "ded3c7123f81840babffa83ef6f6717d97d2f22e896b479c119604a37a673b4d",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000236.json": "44c689e8e4511e4ac4d8cfddb1d85f8afdba2a0a5907073deb72fe2b8e10ae89",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000237.json": "25d05b60bb7ad118ea87e511833e43af3e74c823d8bcc69181193fa61def5da8",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000237.json": "5e5dfba6c0cc76b49186a374e4b429c428ca1f1735fa68bd074193bf0a090cc5",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000238.json": "fe3199c5b1ec92f2e442e62f6b310e1e47725f774e715f2957263834b8bbd186",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000238.json": "bbe3733bf403da317b00204f730e8170cd4522a856cac247ddad76fd612b5316",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000239.json": "8c6737aba268cbe8376eb01f018f5b304211bae776cb60f4a39f59d785a151cf",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000239.json": "c2fde969b4b94b0a4e2c62e08c4da7e840353b7f30849ab12dd633be48d22a4c",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000240.json": "fa65c77081b2764d17d7ca4684f60e60e609993804aa939009bd1b845edefd4d",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000240.json": "5e3ba0b58225a1be8f6a67235212b085816a9f4ea1d9b8be61cb0088a4fc6c2e",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000241.json": "ece486eea7ef214b1afbdbf0339c0d3ec29367857fe30ffbc777f6389ada7212",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000241.json": "4e235d4e8bfee3a6e45856d95019a9aa2f573e2485d57f287c21547714a24ea3",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000242.json": "7621c56474b8305a52938b4182670370eed959dc9b3d1e3cef697ab4cfe3bdd9",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000242.json": "05d351244c1ba9b3074018134f643a581f5becc984595b51155aca0ad6d3c3ba",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000243.json": "8177edf5ed7ae6e64b0aa77d8c7e6d1b3f244ab8eedda121135dacd27498bbbb",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000243.json": "9e3f5085bb7e2ff3ab89d370377e1173eb913f6b4d99428b70316de2dc55b130",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000244.json": "f2b5536db3e94b1d5b549794d2fd060f03ee7ac5ad1b6a26bf5be94cfc8bf7be",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000244.json": "b393269a96fb0ba5daeb4d162ed1130c911087dac8eefbe8d77a976907c922cf",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000245.json": "2cf27e99565a6be8c956be1ab39011c96188120cbf1f2bd8a63a6135aa738d29",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000245.json": "a3d5bddc5da54b18df5a2e31e321413393757b4d5bb34c0941ab825dac2dc58e",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000246.json": "5082f5dba75c4d0bcff4d0ea2eeb3a2f7f2f90c4ca5e1efb16f7caa5ca4f0101",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000246.json": "4e2bd672a4938d5dbd7b24a747521f93f45ad9c387409cdfaca0e096cb790847",
+        "https://static.nanoka.cc/ww/4.0.0+2/zh/echo/6000252.json": "122d494fc40bbdfbac963155cbc9d648ec341d77239ed452eac014b403a414e8",
+        "https://static.nanoka.cc/ww/4.0.0+2/en/echo/6000252.json": "ca8c00fc5d0618006361192c5c31cd1b3d359fbafdf31c099373969847f52dd2"
       },
       "echoGroups": {
         "27": "长路启航之星",

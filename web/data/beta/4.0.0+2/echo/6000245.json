@@ -1,0 +1,86 @@
+{
+  "id": 6000245,
+  "rarity": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "name": "名称待公开 · 6000245",
+  "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34038_UI.T_IconMonsterHead_34038_UI",
+  "code": "T01-",
+  "type": "",
+  "intensity": "",
+  "intensity_code": 3,
+  "place": "",
+  "skill": {
+    "desc": "使用声骸技能，对敌人造成{0}生命上限的衍射伤害，并召唤六道落雷，每道落雷对敌人造成{1}生命上限的衍射伤害。\n在首位装配该声骸技能时，自身共鸣效率提升{2}。\n技能冷却：{3}秒",
+    "simple_desc": "召唤落雷并对敌人造成衍射伤害。\n在首位装配时，提高自身共鸣效率。",
+    "param": [
+      [
+        "5.22%",
+        "0.71%",
+        "10.00%",
+        "20"
+      ],
+      [
+        "6.27%",
+        "0.85%",
+        "10.00%",
+        "20"
+      ],
+      [
+        "7.31%",
+        "0.99%",
+        "10.00%",
+        "20"
+      ],
+      [
+        "8.36%",
+        "1.14%",
+        "10.00%",
+        "20"
+      ],
+      [
+        "9.40%",
+        "1.28%",
+        "10.00%",
+        "20"
+      ]
+    ],
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/MstSkill/T_MstSkil_34020_UI.T_MstSkil_34020_UI"
+  },
+  "group": {
+    "40": {
+      "id": 40,
+      "name": "心怀明日之誓",
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriCureA1.T_IconElementAttriCureA1",
+      "color": "FFFFFF00",
+      "set": {
+        "2": {
+          "desc": "治疗效果提升{0}",
+          "param": [
+            "10%"
+          ]
+        },
+        "5": {
+          "desc": "为队伍中角色提供治疗时，自身获得【薄暮】，持续{0}秒；每次扣除自身生命时，自身获得【破晓】，持续{0}秒。自身同时持有【薄暮】和【破晓】时，将移除【薄暮】和【破晓】，并根据自身每{1}共鸣效率使附近队伍中角色全属性伤害提升{2}，上限{3}，持续{4}秒。",
+          "param": [
+            "3",
+            "0.1%",
+            "0.01%",
+            "25%",
+            "30"
+          ]
+        }
+      }
+    }
+  },
+  "source_items": {},
+  "artworkPending": true,
+  "versionSource": {
+    "name": "nanoka",
+    "version": "4.0.0+2",
+    "url": "https://ww.nanoka.cc/echo/6000245"
+  }
+}
