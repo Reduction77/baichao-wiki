@@ -25,14 +25,20 @@ def eligible_versions(available, live):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workers', type=int, default=4, choices=range(1, 7))
-    parser.add_argument('--version', help='Import only this reviewed preview snapshot')
+    parser.add_argument('--version', help='Import or refresh a specific snapshot. By default only new versions are added.')
     args = parser.parse_args()
     manifest = fetch(BASE + '/manifest.json')
     game = manifest['ww']
     versions = eligible_versions(game['available'], game['live'])
     if args.version and args.version not in versions:
         parser.error('Requested version is not an available preview')
-    for version in ([args.version] if args.version else versions):
+    if args.version:
+        versions = [args.version]
+    else:
+        registry = json.loads((ROOT / 'web/data/beta/index.json').read_text(encoding='utf-8'))
+        archived = {entry['gameVersion'] for entry in registry['versions']}
+        versions = [version for version in versions if version not in archived]
+    for version in versions:
         # Resolve the reviewed IDs before writing anything for a new version.
         entries = reviewed_entries(version)
         cache = ROOT / '.cache/nanoka-review' / version

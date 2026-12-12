@@ -96,10 +96,10 @@ def main():
   url=image_url(ref)
   if not url:return
   if url in known_images:images[url]=known_images[url];return
-  if url in unavailable and not args.retry_missing_images:missing.append(url);return
   name=hashlib.sha256(url.encode()).hexdigest()[:24]+'.webp';path=web/'data/beta/media'/name
   if not path.exists():
-   proc=subprocess.run(['curl','--fail','--location','--silent','--show-error','--connect-timeout','8','--max-time','20',url],capture_output=True)
+   if url in unavailable and not args.retry_missing_images:missing.append(url);return
+   proc=subprocess.run(['curl','--fail','--location','--silent','--show-error','--connect-timeout','8','--max-time','20','--retry','2',url],capture_output=True)
    if proc.returncode or proc.stdout[:4]!=b'RIFF' or b'WEBP' not in proc.stdout[:16]:missing.append(url);return
    path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(proc.stdout)
   images[url]='data/beta/media/'+name
