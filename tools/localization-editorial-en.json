@@ -112,5 +112,17 @@
   "千咲低链机制参考（不作完整配队推荐）": "千咲 low-chain mechanics (not a complete-team recommendation)",
   "角色培养攻略（不绑定三人队）": "Character build guide (no fixed three-member team)",
   "合轴手法参考（长离、炽霞）": "Quickswap reference (长离 / 炽霞)",
-  "景燃综合攻略（含配队）": "景燃 complete guide (including teams)"
+  "景燃综合攻略（含配队）": "景燃 complete guide (including teams)",
+  "莉莉养成参考：安魂或华彩乐段，共鸣效率目标 260%。视频中各角色的武器、共鸣链和最低充能待核实。": "Lily build guide: Lullaby or Cadenza, aiming for 260% Energy Regen. The weapons, Resonance Chains and minimum Energy Regen in the video are unverified.",
+  "同奏队 · 5R2": "Unison · 5R2",
+  "心重击起手，用共鸣技能取消后切莉莉启动。循环时莉莉变奏普攻接技能，切锁暝普攻两次，再切心攒回路、打重击。莉莉接重击、声骸和解放，锁暝变奏补回路接技能、重击。心打出一段解放，锁暝接解放和声骸，心回场打二段解放后接技能。": "Open with Hsin’s Heavy Attack, cancel with Skill and swap to Lily. Loop: Lily Intro, Basic, Skill. Use two Basics on Suoming, then build Forte and use a Heavy Attack on Hsin. Lily uses Heavy Attack, Echo and Liberation. Suoming enters by Intro, fills Forte, then uses Skill and Heavy Attack. Alternate Hsin’s first Liberation, Suoming’s Liberation and Echo, then Hsin’s second Liberation and Skill.",
+  "00:13 同奏队。心选同奏模态。攻略整理另列心二链起手，可由莉莉直接施放共鸣解放。": "00:13 Unison. Select Unison for Hsin. The rotation notes give an alternate opener with S2 Hsin: start with Lily’s Liberation.",
+  "声骸队 · 5日灵": "Echo team · 5 Soliskin",
+  "首轮莉莉放声骸、解放，切仇远重击起手。循环时莉莉变奏落地普攻接技能，长按普攻耗尽回路再开解放。仇远变奏后两次普攻、三次重击，解放期间预输入技能，满协奏放声骸。西格莉卡变奏接声骸，分两次重击转换符文，中间穿插解放，最后长按强化技能。": "Open with Lily’s Echo and Liberation, then swap to Qiuyuan for a Heavy Attack. Loop: Lily Intro, Basic, Skill, hold Basic until Forte runs out, then Liberation. Qiuyuan uses two Basics, three Heavy Attacks, Liberation with Skill queued, then Echo at full Concerto. Sigrika enters with Intro and Echo, converts runes with two Heavy Attacks separated by Liberation, then holds Enhanced Skill.",
+  "02:11 声骸队。循环时仇远先打重击，再开共鸣解放，给能量回复留出时间。": "02:11 Echo team. In later rounds, Qiuyuan uses Heavy Attacks before Liberation to allow time for energy recovery.",
+  "声骸队 · 可选阵容": "Echo team · Alternative",
+  "06:14 声骸队章节。叫我棉被与金铃子攻略组合作，具体操作见流程整理。": "06:14 Echo team chapter. A collaboration by 叫我棉被 and 金铃子攻略组. See the rotation notes for details.",
+  "莉莉启动后切洛瑟菈，变奏入场长按共鸣技能，抓准时机松开，接解放、长按普攻和声骸。西格莉卡变奏输出，以长按强化技能收尾，再切回莉莉。": "After Lily’s opener, bring in Lucilla by Intro, hold Skill for a timed release, then use Liberation, hold Basic and use Echo. Sigrika enters by Intro and finishes with a held Enhanced Skill before returning to Lily.",
+  "嘉贝莉娜先打四次普攻接技能，依次切莉莉、仇远。嘉贝莉娜变奏回场后放声骸，长按普攻打两次重击，接强化技能和解放，普攻至能量耗尽，再补四次普攻切莉莉。": "Open with four Galbrena Basics and Skill, then swap through Lily and Qiuyuan. On Galbrena’s Intro, use Echo, hold Basic for two Heavy Attacks, then use Enhanced Skill and Liberation. Continue Basics until energy runs out, then use four more Basics and swap to Lily.",
+  "可选阵容": "Alternative lineup"
 }

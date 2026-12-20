@@ -57,6 +57,8 @@ def main():
             list(pool.map(download, (f'{locale}/{p}' for locale in ('zh', 'en') for p in paths)))
         subprocess.run([sys.executable, str(ROOT / 'tools/import_reviewed_beta.py'), '--version', version,
                         '--source-dir', str(cache), '--manifest', str(manifest_file), '--retry-missing-images'], check=True)
+    if versions:
+        subprocess.run([sys.executable, str(ROOT / 'tools/build_locales.py')], check=True)
 
 
 if __name__ == '__main__':

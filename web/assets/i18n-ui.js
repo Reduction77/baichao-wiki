@@ -136,7 +136,7 @@ export const uiText={
  '更新状态':'Update Status','发现新的正式服资源':'New live resources available','最近一次检查未发现更新':'No updates found at the last check','尚无当前版本的更新检查记录':'This version has not been checked for updates yet.','检查时间':'Checked','上游游戏版本':'Upstream game version','数据来源':'Data Sources','游戏资料来源':'Game data source','图片来源：nanoka，已保存用于本站展示。':'Image source: nanoka; copies are archived locally for this site.','查看数据来源':'View source','版权说明':'Copyright','暂无记录':'No record',
  '正在打开资料…':'Opening entry…','正在读取两个版本的资料…':'Loading both archived versions…','正在整理你的索拉里斯档案…':'Loading your Solaris archive…','暂时无法打开资料':'Unable to open this entry','资料加载失败':'Unable to load data','请刷新重试。':'Please refresh and try again.','返回首页':'Return home','重试':'Retry','资料读取失败':'Could not load data','资料快照索引格式不正确':'Invalid snapshot index',
  '配队定位资料与当前游戏来源不一致，请更新资料。':'Team role data does not match the selected game source. Please update the data.',
- '主力输出':'Main DPS','协奏增益':'Support','生存治疗':'Sustain','常规':'General','双输出':'Dual DPS','特定深塔实战':'Tower-specific showcase','电磁':'Electromagnetic','同奏':'Tune','霜渐':'Glacio Chafe','风蚀':'Aero Erosion','光噪（菲比输出）':'Spectro Frazzle (Phoebe DPS)','光噪（菲比辅助）':'Spectro Frazzle (Phoebe support)',
+ '主力输出':'Main DPS','协奏增益':'Support','生存治疗':'Sustain','常规':'General','双输出':'Dual DPS','特定深塔实战':'Tower-specific showcase','电磁':'Electromagnetic','同奏':'Unison','霜渐':'Glacio Chafe','风蚀':'Aero Erosion','光噪（菲比输出）':'Spectro Frazzle (Phoebe DPS)','光噪（菲比辅助）':'Spectro Frazzle (Phoebe support)',
  '教学参考':'Tutorial','进阶教学':'Advanced tutorial','基础与进阶教学':'Basic & advanced tutorial','实战参考':'Combat reference','实战演示':'Combat showcase','特殊配置':'Special requirements','角色攻略':'Character guide','角色攻略与手法参考':'Character Guides & Techniques',
  '共鸣链、武器与充能要求请以各视频说明为准。':'See each video for Resonance Chain, weapon and Energy Regen requirements.',
  '共鸣链、武器与声骸门槛未核实，请以原视频为准。':'Resonance Chain, weapon and Echo requirements have not been fully verified. Refer to the original video.',
@@ -174,4 +174,7 @@ export const uiText={
  '共鸣链、武器与声骸门槛未核实，请以原视频为准。':'Chain, weapon and Echo requirements are unverified. Refer to the original video.',
  '千咲主C需3+1及以上；视频具体配置请另行确认。':'Chisa main DPS requires S3R1 or above. Check the exact video setup separately.',
  '启动与循环手法请查看原视频。':'See the original video for opening and loop rotations.',
+ '流程整理 ↗':'Rotation notes ↗',
+ '养成参考 ↗':'Build guide ↗',
+ '名称来源：4.0 官方维护预告 ↗':'Name source: Official 4.0 maintenance notice ↗',
 };

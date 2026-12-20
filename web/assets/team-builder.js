@@ -67,7 +67,7 @@ export function createTeamBuilder({profiles,img,teams=[],recommendations:config=
  }
  function curatedTeams(){
   const matches=matchingTeams(state,profiles,config);
-  return matches.length?`<div class="tb-videos tb-curated"><strong>已收录完整配队 · ${matches.length} 条</strong>${matches.map(t=>`<article class="tb-curated-team"><h3>${esc(t.system)} · ${esc(t.kind)}</h3><p>${t.characters.map(id=>`<a href="#character/${id}">${esc(chars.get(id).name)} ↗</a>`).join(' / ')}</p><small>${esc(t.requirements)}</small>${renderTeamVideos(t,config.sources)}</article>`).join('')}</div>`:'';
+  return matches.length?`<div class="tb-videos tb-curated"><strong>已收录完整配队 · ${matches.length} 条</strong>${matches.map(t=>`<article class="tb-curated-team"><h3>${esc(t.system)} · ${esc(t.kind)}</h3><p>${t.characters.map(id=>`<a href="#character/${id}">${esc(chars.get(id).name)} ↗</a>`).join(' / ')}</p><small>${esc(t.requirements)}</small>${t.rotation?`<p class="stat-note">${esc(t.rotation)}</p>`:''}${renderTeamVideos(t,config.sources)}</article>`).join('')}</div>`:'';
  }
  function characterGuides(){const records=teams.filter(t=>t.type==='guide'&&t.characters.some(id=>state.draft.includes(String(id))));return records.length?`<div class="tb-videos"><strong>角色攻略与手法参考</strong>${records.map(t=>renderTeamVideos(t,config.sources)).join('')}</div>`:'';}
  function relatedVideos(ids){const records=teams.filter(t=>t.type!=='guide'&&ids.length>=2&&ids.every(id=>t.characters.map(String).some(raw=>profiles.aliases[raw]===id)));return records.length?`<div class="tb-videos"><strong>已有配队视频</strong>${records.map(t=>renderTeamVideos(t,config.sources)).join('')}</div>`:'';}

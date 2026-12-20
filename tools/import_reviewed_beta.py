@@ -6,6 +6,7 @@ All published content is local; input digests are retained in the registry.
 """
 import argparse, copy, concurrent.futures, datetime, hashlib, json, pathlib, re, subprocess
 from sync_data import image_url
+from echo_names import apply_notice
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 VERSION='3.8.1'
@@ -77,7 +78,9 @@ def main():
   records[kind]={}
   for ident in ids:
    # Pair original row keys before selected live rows are merged/reordered.
-   zh=prepare(kind,ident,'zh');en=prepare(kind,ident,'en');pairs(zh,en);names[zh['name']]=en['name']
+   zh=prepare(kind,ident,'zh');en=prepare(kind,ident,'en')
+   if kind=='echo':apply_notice(VERSION,zh,en)
+   pairs(zh,en);names[zh['name']]=en['name']
    for value in zh.get('chara_info',{}).values():
     if value in texts:inline[value]=texts[value]
    records[kind][ident]=zh

@@ -1,0 +1,70 @@
+{
+  "series": "4.0",
+  "source": {
+    "label": "名称来源：4.0 官方维护预告",
+    "zh": "https://www.taptap.cn/moment/881850168310235697",
+    "en": "https://wutheringwaves.kurogames.com/en/main/news/detail/5930"
+  },
+  "names": {
+    "6000226": {
+      "zh": "深掘者",
+      "en": "Deep Digger"
+    },
+    "6000228": {
+      "zh": "巡掘矿工",
+      "en": "Scavenging Miner"
+    },
+    "6000230": {
+      "zh": "雷迪欧LDR600",
+      "en": "R8-DIO LDR600"
+    },
+    "6000234": {
+      "zh": "沉舰圣女",
+      "en": "Wreckborn Siren"
+    },
+    "6000235": {
+      "zh": "沉舰圣女·破损",
+      "en": "Wreckborn Siren: Fractured"
+    },
+    "6000236": {
+      "zh": "失航机鲨",
+      "en": "Wreck Shark"
+    },
+    "6000237": {
+      "zh": "失航机鲨·爆破",
+      "en": "Wreck Shark: Blast"
+    },
+    "6000238": {
+      "zh": "失航机鲨·疾速",
+      "en": "Wreck Shark: Swift"
+    },
+    "6000239": {
+      "zh": "铁吼",
+      "en": "Iron Roar"
+    },
+    "6000240": {
+      "zh": "铁吼·破损",
+      "en": "Iron Roar: Fractured"
+    },
+    "6000241": {
+      "zh": "埃巴尔V2·激光",
+      "en": "Ibar V2: Laser"
+    },
+    "6000242": {
+      "zh": "埃巴尔V2·爆破",
+      "en": "Ibar V2: Blast"
+    },
+    "6000243": {
+      "zh": "刻托",
+      "en": "Ceto"
+    },
+    "6000244": {
+      "zh": "波莱莫斯",
+      "en": "Polemos"
+    },
+    "6000252": {
+      "zh": "沙星棘盘",
+      "en": "Spiny Saucer"
+    }
+  }
+}

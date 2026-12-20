@@ -146,11 +146,13 @@ Excel 配队资料已合入上述配置：按三人角色集合合并队伍，�
 
 莉莉、安魂及 3.8 新增声骸和绮梦百合均已并入 GitHub 正式快照。锁暝与沉冥直接使用当前正式配置，旧的 `tools/data/existing-entry-completions.json` 补丁已退役并保留空结构。`web/data/beta/3.8.1/`、`3.8.3/`、`3.8.5/` 继续保存 nanoka 历史测试资料，注册表为 `web/data/beta/index.json`；正式服 3.8.0 发布后，前端自动隐藏这些测试卡片，避免与正式条目重复。
 
-4.0.0、4.0.0+2 和 4.0.3 均收录安娜、露希尔、三件武器、一件投影和 22 个新声骸。声骸名称尚待公开，卡片以 ID 区分。正式服影烁者详情可打开同 ID 的预览资料查看异相。配队工作台使用正式服角色名单。
+4.0.0、4.0.0+2 和 4.0.3 均收录安娜、露希尔、三件武器、一件投影和 22 个新声骸。依据 4.0 官方维护预告和各版技能说明，15 个声骸已补全中英文名称，另 7 个用 ID 区分。正式服影烁者详情可打开同 ID 的预览资料查看异相。配队工作台使用正式服角色名单。
+
+`tools/data/echo-name-notice.json` 保存预告来源及已核对的名称。导入预览时按版本、ID 和技能描述检查占位条目。导入已核验的 4.0 Release 时，正式图鉴直接采用正式服文本，预告与实装的差异记录在快照 `provenance.json` 的 `coverage.echoNameReview` 中。
 
 每次更新按 Nanoka 的原始版本号新增独立快照，保留历次数据和译文。图鉴和收藏默认进入该条目的最新预览。角色详情默认与该角色的上一份快照对比，也可手选更早的版本。武器和声骸可在详情页切换版本。
 
-维护预览时，先对照 Nanoka 清单中的正式服与目标版本，核对三个图鉴的 ID 和详情字段，在 `tools/data/reviewed-beta.json` 中按版本追加审核过的 ID。运行 `python3 tools/sync_beta.py` 下载尚未收录的版本，再执行 `python3 tools/build_locales.py`。指定 `--version 4.0.3` 可单独导入或重新同步该版，包括重试缺失图片。如果已经下载对应版本的 JSON，也可运行 `python3 tools/import_reviewed_beta.py --version 4.0.3 --manifest <manifest.json路径> --source-dir <下载目录>` 后重建语言包。源文件名形如 `ww__4.0.3__zh__character__1213.json`。
+维护预览时，先对照 Nanoka 清单中的正式服与目标版本，核对三个图鉴的 ID 和详情字段，在 `tools/data/reviewed-beta.json` 中按版本追加审核过的 ID。运行 `python3 tools/sync_beta.py` 下载尚未收录的版本并自动重建英文语言包。指定 `--version 4.0.3` 可单独导入或重新同步该版，包括重试缺失图片。如果已经下载对应版本的 JSON，也可运行 `python3 tools/import_reviewed_beta.py --version 4.0.3 --manifest <manifest.json路径> --source-dir <下载目录>` 后重建语言包。源文件名形如 `ww__4.0.3__zh__character__1213.json`。
 
 补充完成后运行 `python3 tools/build_locales.py` 并提交更新后的英文语言包。`node tools/test_reviewed_content.mjs` 检查正式条目跳转、等级/谐振切换、材料、新增声骸及已发布测试卡片的隐藏。
 

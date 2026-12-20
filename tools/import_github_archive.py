@@ -8,6 +8,7 @@ import argparse, concurrent.futures, datetime, hashlib, json, pathlib, shutil, o
 from import_github_character import COMMIT, REPO, FILES, fetch, convert, costs, compare
 from sync_data import image_url
 from check_github_updates import config,verify,readme
+from echo_names import NOTICE, compare_release_names, release_echo_ids
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 EXTRA={
@@ -103,9 +104,14 @@ def main():
  with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
   for key,value,path,digest in pool.map(load,files.items()):data[key]=value;hashes[path]=digest
  scope=json.loads((ROOT/'tools/github_catalog_scope.json').read_text(encoding='utf-8'))
+ # Use the release handbook and text maps, including names revised since the notice.
+ for ident in release_echo_ids(source,data['phantoms']):
+  if ident not in scope['echo']:scope['echo'].append(ident)
  coverage={'newCharacters':sorted({x['RoleId'] for x in data['favor']}-set(scope['character'])),'newWeapons':sorted(({x['ItemId'] for x in data['weapons']}|{x['Id'] for x in data['skins']})-set(scope['weapon']))}
  if any(coverage.values()) and not args.preview:raise ValueError('Update catalog scope before publishing newly discovered entries: '+json.dumps(coverage))
  details,catalog,items,sonatas,limitations=build(data,scope)
+ if source['gameVersion'].startswith(NOTICE['series']+'.'):
+  coverage['echoNameReview']=compare_release_names(catalog['echo'])
  web=ROOT/'web';old=json.loads((web/'data/index.json').read_text(encoding='utf-8'));previous=web/'data'/old['snapshot']
  image_maps={}
  for p in [previous/'images.json',web/'assets/character-icons.json',web/'assets/pilot/images.json',web/'assets/github-images.json']:

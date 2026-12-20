@@ -11,6 +11,15 @@ assert(nodes.get('main').innerHTML.indexOf('莉莉')<nodes.get('main').innerHTML
 async function open(route){location.hash=route;await win.hashchange();const html=nodes.get('main').innerHTML;assert(!html.includes('暂时无法打开资料'),route);return html;}
 let html=await open('#beta');assert(!html.includes('#beta/1512'));assert(!html.includes('#beta-weapon/21030076'));
 const archives=JSON.parse(await fs.readFile(path.join(web,'data/beta/index.json'),'utf8')).versions;
+const notice=JSON.parse(await fs.readFile(path.join(web,'../tools/data/echo-name-notice.json'),'utf8'));
+assert.equal(Object.keys(notice.names).length,15);
+for(const {zh} of Object.values(notice.names))assert(html.includes('>'+zh+'</strong>'));
+for(const [id,{zh,en}] of Object.entries(notice.names)){
+ for(const q of [zh,en,id]){
+  await open('#echo?q='+encodeURIComponent(q));
+  assert(nodes.get('#results').innerHTML.includes('#beta-echo/'+id+'?'),q);
+ }
+}
 const latestFor=(kind,id)=>{
  const versions=archives.filter(v=>v[kind]?.includes(id)).map(v=>v.gameVersion);
  return encodeURIComponent(versions.sort((a,b)=>a.localeCompare(b,'en',{numeric:true})).at(-1));
@@ -19,6 +28,13 @@ assert(html.includes('#beta/1213?version='+latestFor('characters','1213')+'"'));
 for(const version of ['4.0.0','4.0.0+2','4.0.3']){
  const archive=archives.find(v=>v.gameVersion===version),query='?version='+encodeURIComponent(version);
  assert.deepEqual([archive.characters.length,archive.weapons.length,archive.echoes.length],[2,4,23]);
+ assert.equal(archive.echoes.filter(id=>archive.echoIndex[id].zh.startsWith('名称待公开')).length,7);
+ for(const [id,{zh,en}] of Object.entries(notice.names)){
+  assert.equal(archive.echoIndex[id].zh,zh);
+  assert.equal(archive.echoIndex[id].en,en);
+  const echo=await open('#beta-echo/'+id+query);
+  assert(echo.includes('<h1>'+zh+'</h1>')&&echo.includes(notice.source.zh)&&echo.includes('预览'));
+ }
  for(const [kind,ids,index] of [['character',archive.characters,archive.index],['weapon',archive.weapons,archive.weaponIndex],['echo',archive.echoes,archive.echoIndex]]){
   const prefix=kind==='character'?'beta':'beta-'+kind;
   for(const id of ids){

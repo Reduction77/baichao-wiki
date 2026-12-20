@@ -17,6 +17,21 @@ for(const [bv,v] of Object.entries(config.sources)){assert.match(bv,/^BV[A-Za-z0
 for(const bv of ['BV1qrFhYMEWJ','BV1KL1MB5Ep2','BV1SNptzAELj','BV16HJN6wE5p','BV1FLAAe3ELL','BV1rhth68Eir'])assert(!config.sources[bv]);
 assert.equal(config.sources.BV1qFrFYMEWJ.up,'厉不厉害你柴哥');
 const find=ids=>config.teams.find(t=>ids.length===t.characters.length&&ids.every(id=>t.characters.includes(id)));
+for(const [main,support,bv,start] of [
+ ['1311','1312','BV14vyWzkEWJ',13],['1412','1411','BV14vyWzkEWJ',131],
+ ['1412','1109','BV1nBWQ6rEvo',374],['1208','1411','BV1nBWQ6rEvo',374],
+]){
+ const ids=[main,support,'1512'],team=find(ids);
+ assert(team?.rotation&&team.mains.includes(main));
+ assert(renderTeamVideos(team,config.sources).includes(`/video/${bv}/?t=${start}"`));
+ for(const id of ids){
+  const others=ids.filter(member=>member!==id);
+  const suggestions=recommend({...defaultState(),draft:[id]},profiles,config);
+  assert(others.every(other=>suggestions.some(p=>p.id===other)));
+  assert(recommend({...defaultState(),draft:others},profiles,config).some(p=>p.id===id));
+ }
+}
+assert(!recommend({...defaultState(),draft:['1512','1312']},profiles,config).some(p=>p.id==='1412'));
 for(const ids of [
  ['1108','1509','1110'],['1108','1109','1508'],['1108','1509','1209'],
  ['1203','1205','1503'],['1203','1205','1505'],['1205','1207','1206'],

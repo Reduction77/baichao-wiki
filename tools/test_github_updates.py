@@ -3,6 +3,21 @@
 import json,pathlib,tempfile
 import check_github_updates as u
 from build_catalog_order import merge_commit_history
+from echo_names import NOTICE, apply_notice, compare_release_names, release_echo_ids
+
+echo={'id':6000226,'name':'名称待公开 · 6000226','skill':{'desc':'幻形为深掘者，冲向敌人'}}
+en={'name':'Name pending · 6000226'}
+apply_notice('4.0.5',echo,en)
+assert echo['name']=='深掘者' and en['name']=='Deep Digger'
+assert echo['nameSource']==NOTICE['source']
+official={'status':'Release','gameVersion':'4.0.0'}
+rows=[{'MonsterId':6000226},{'MonsterId':6000227}]
+assert release_echo_ids(official,rows)==[6000226]
+assert not release_echo_ids({**official,'status':'Beta'},rows)
+assert not release_echo_ids({**official,'gameVersion':'3.8.0'},rows)
+renamed={'zh':'正式名称','en':'Release Name'}
+review=compare_release_names({**NOTICE['names'],'6000226':renamed})
+assert list(review)==['6000226'] and review['6000226']['release']==renamed
 fresh=[{'sha':'new','commit':{'message':'new'}}];cached=[{'sha':'old','commit':{'message':'old'}},{'sha':'new','commit':{'message':'stale'}}]
 merged=merge_commit_history(fresh,cached);assert [row['sha'] for row in merged]==['new','old'];assert merged[0]['commit']['message']=='new'
 def readme(game='3.7.0',resource='3.7.8',status='Release'):

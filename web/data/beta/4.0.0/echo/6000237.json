@@ -6,7 +6,7 @@
     4,
     5
   ],
-  "name": "名称待公开 · 6000237",
+  "name": "失航机鲨·爆破",
   "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32075_UI.T_IconMonsterHead_32075_UI",
   "code": "T01-",
   "type": "",
@@ -71,5 +71,10 @@
     "name": "nanoka",
     "version": "4.0.0",
     "url": "https://ww.nanoka.cc/echo/6000237"
+  },
+  "nameSource": {
+    "label": "名称来源：4.0 官方维护预告",
+    "zh": "https://www.taptap.cn/moment/881850168310235697",
+    "en": "https://wutheringwaves.kurogames.com/en/main/news/detail/5930"
   }
 }
