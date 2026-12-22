@@ -29,14 +29,14 @@ assert.equal(recommend(s,profiles,config).length,0);assert.match(selectCharacter
 assert.equal(saveTeam(s,chars),'');assert.equal(s.teams.length,1);assert.equal(s.draft.length,0);
 assert.match(unavailableReason(s,jinhsi,chars),/次数/);
 s.matrix=true;assert.equal(limitFor(s,jinhsi),1);assert.equal(limitFor(s,zhezhi),1);
-assert.equal(matrixPermanent.length,6);assert(!matrixPermanent.includes('1106'));assert.deepEqual(matrixCurrent,['1512','1109']);
+assert.deepEqual(matrixPermanent,['1110','1505','1503','1307','1209','1103','1512','1513']);assert.deepEqual(matrixCurrent,['1308']);
 for(const id of [...matrixPermanent,...matrixCurrent])assert.equal(limitFor(s,chars.get(id)),2,`${id} must have two uses in the current rules`);
 s=defaultState();s.matrix=true;
-for(const team of [['1512','1109','1509'],['1512','1109','1503']]){for(const id of team)assert.equal(selectCharacter(s,id,chars),'');assert.equal(saveTeam(s,chars),'');}
-assert.equal(uses(s,chars)['1512'],2);assert.equal(uses(s,chars)['1109'],2);
-for(const id of ['1512','1109','1509'])assert.match(selectCharacter(s,id,chars),/次数/);
+for(const team of [['1512','1513','1308'],['1512','1513','1308']]){for(const id of team)assert.equal(selectCharacter(s,id,chars),'');assert.equal(saveTeam(s,chars),'');}
+for(const id of ['1512','1513','1308'])assert.equal(uses(s,chars)[id],2);
+for(const id of ['1512','1513','1308'])assert.match(selectCharacter(s,id,chars),/次数/);
 assert.equal(budgetConflicts(s,chars).length,0);
-s.matrix=false;assert.equal(budgetConflicts(s,chars).length,2);
+s.matrix=false;assert.equal(budgetConflicts(s,chars).length,3);
 s.teams.splice(0,1);assert.equal(budgetConflicts(s,chars).length,0);
 // Atomic team matching: the electric and concerto systems must never cross-pollinate.
 s=defaultState();s.draft=['1311','1309'];assert(recommend(s,profiles,config).some(p=>p.id==='1307'));assert(!recommend(s,profiles,config).some(p=>p.id==='1505'));
@@ -146,8 +146,10 @@ assert.match(resumedRoot.innerHTML,/data-tb="clear-draft"\s*>取消编辑/);
 await resumeClick('clear-draft');
 assert.deepEqual(resumed.getState().teams,changed);
 await resumeClick('matrix');
+assert(resumedRoot.innerHTML.includes('每期固定可用 2 次：穗穗、守岸人、维里奈、卜灵、莫宁、白芷、莉莉、露希尔。'));
+assert(resumedRoot.innerHTML.includes('本期额外可用 2 次：丽贝卡。'));
 await resumeClick('delete-team',{index:'1'});
-for(const id of ['1509','1512','1109'])await resumeClick('pick',{id});
+for(const id of ['1509','1512','1513'])await resumeClick('pick',{id});
 await resumeClick('save');
 const replacement=resumed.getState().teams;
 await resumeClick('undo-delete');
@@ -167,9 +169,21 @@ assert.equal(budgetConflicts(resumed.getState(),chars).length,0);
 console.log('Reload during editing, empty draft cancellation and matrix quota checks on undo passed.');
 
 const configured=JSON.parse(await fs.readFile(new URL('data/matrix-rules.json',web)));
+assert.deepEqual(configured.permanent,matrixPermanent);
+assert.deepEqual(configured.current,matrixCurrent);
 configureMatrixRules(configured,profiles);
-for(const [id,limit] of [['1512',2],['1109',2],['1509',1]])assert.equal(limitFor({...defaultState(),matrix:true},chars.get(id)),limit);
+const previousMatrix=parseState({...defaultState(),matrix:true,teams:[{characters:['1109','1512','1509']},{characters:['1109','1512','1308']}]},profiles);
+assert.equal(previousMatrix.teams.length,2);
+assert.deepEqual(budgetConflicts(previousMatrix,chars).map(p=>p.id),['1109']);
+for(const [id,limit] of [['1512',2],['1513',2],['1308',2],['1109',1],['1509',1]])assert.equal(limitFor({...defaultState(),matrix:true},chars.get(id)),limit);
 assert.equal(limitFor({...defaultState(),matrix:true},chars.get('1106')),1);
+for(const [version,bonus] of [['4.0',2],['4.1',2],['5.0',1]]){
+ configureMatrixRules(configured,{...profiles,version});
+ for(const id of ['1512','1513','1308','1109']){
+  assert.equal(limitFor({matrix:false},chars.get(id)),1);
+  assert.equal(limitFor({matrix:true},chars.get(id)),id==='1308'?bonus:id==='1109'?1:2);
+ }
+}
 configureMatrixRules({schema:1,permanent:['1503'],current:['1304']},profiles);
 assert.equal(limitFor({...defaultState(),matrix:true},chars.get('1304')),2);
 assert.equal(limitFor({...defaultState(),matrix:true},chars.get('1509')),1);
