@@ -3,6 +3,7 @@
 import json,pathlib,tempfile
 import check_github_updates as u
 from build_catalog_order import merge_commit_history
+from import_github_archive import new_echo_ids
 from echo_names import NOTICE, apply_notice, compare_release_names, release_echo_ids
 
 echo={'id':6000226,'name':'名称待公开 · 6000226','skill':{'desc':'幻形为深掘者，冲向敌人'}}
@@ -13,6 +14,8 @@ assert echo['nameSource']==NOTICE['source']
 official={'status':'Release','gameVersion':'4.0.0'}
 rows=[{'MonsterId':6000226},{'MonsterId':6000227}]
 assert release_echo_ids(official,rows)==[6000226]
+scope={'echo':[6000226],'excludedEchoIds':[6010051]}
+assert new_echo_ids(rows+rows+[{'MonsterId':6010051},{'MonsterId':6010236}],scope)==[6000227,6010236]
 assert not release_echo_ids({**official,'status':'Beta'},rows)
 assert not release_echo_ids({**official,'gameVersion':'3.8.0'},rows)
 renamed={'zh':'正式名称','en':'Release Name'}

@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "snapshot": "20261112T153454-38796",
+  "snapshot": "20261222T105709-7116",
   "source": {
     "repository": "Arikatsu/WutheringWaves_Data",
-    "commit": "a96f6c6e87717d528a340de37374d9fc5a5ba563",
+    "commit": "fb2fb23e26d5b6ccbae1c5a871e5262ce4704344",
     "inputSha256": {
-      "BinData/role/roleinfo.json": "2d0a416e26f8b728bad141e857084877e7f076c9769cac7642e9807333d468b6",
-      "BinData/skill/skill.json": "68173244c633369c3f4b3ef4f65020e9120c1dae381ec33a905783b586f18099",
-      "BinData/skillTree/skilltree.json": "b7eb07365c5d8a2a2cdf629c60eba949c902bc088784c067c48aaad5d934a142",
-      "BinData/skill/skilldescription.json": "e1751f3f4f261e828d2612737f1888415dbbe4cbaad1ef6630e8d982dab5c616",
-      "Textmaps/zh-Hans/multi_text/MultiText.json": "9981d1750c3f4b5b727c8d462069395bf7232260abc8cff2445a505db0a47ee8"
+      "BinData/role/roleinfo.json": "5892a734c6e6b585e7deec8dbf21958da4d459661dfc7a00b58705eb6fcdbc6e",
+      "BinData/skill/skill.json": "f8fc100db18b8a168c2afb155d820473bee3a3cad195d4f6895b56ab6441a78f",
+      "BinData/skillTree/skilltree.json": "9b8171fccffacdd7f14695f2fba9e37814dfdf95cc8c583d1e5cec439f7c25cf",
+      "BinData/skill/skilldescription.json": "826a993ec9297e7f4740d379864c09982ad35f1fac39ef3ad20f8a6e34aa8dc5",
+      "Textmaps/zh-Hans/multi_text/MultiText.json": "2ca2ae46fa8ac7a7daf62107b637b0b8a3a6967c987b30a19fc0f2fd81dd11a1"
     }
   },
   "characters": {

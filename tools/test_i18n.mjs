@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {gunzipSync} from 'node:zlib';
-import {initLanguage,setLanguage,getLanguage,translateText,gameText,localizedPreview,localizeDOM,readLanguagePack} from '../web/assets/i18n.js?v=20261103-wiki1';
+import {initLanguage,setLanguage,getLanguage,translateText,gameText,localizeDOM,readLanguagePack} from '../web/assets/i18n.js?v=20261103-wiki1';
 import {echoCost,imageLookupKey,plain,paramsAt} from '../web/assets/core.js';
 const read=async file=>JSON.parse(await fs.readFile(new URL('../web/'+file,import.meta.url)));
 const meta=await read('data/index.json'),packed=await fs.readFile(new URL('../web/data/locales/en.game.json.gz',import.meta.url)),data=JSON.parse(gunzipSync(packed));
@@ -11,10 +11,11 @@ let requests=0;globalThis.fetch=async url=>{assert.equal(url,'data/locales/en.ga
 const storage=new Map();globalThis.localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)};
 await initLanguage(meta.provenance.commit);assert.equal(getLanguage(),'zh');assert.equal(requests,0,'Chinese should not download English text');
 await setLanguage('en');assert.equal(requests,1);assert.equal(storage.get('baichao-language'),'en');
-for(const [version,wording] of [['4.0.0','Dealing Resonance Liberation DMG increases'],['4.0.0+2','After dealing Resonance Liberation DMG,']]){
- const weapon=await read(`data/beta/${version}/weapon/21010114.json`);
- assert(plain(localizedPreview(weapon).effect,paramsAt(weapon.param,1)).includes(wording));
-}
+assert.equal(gameText('安娜'),'Anna');assert.equal(gameText('露希尔'),'Lucielle');
+assert.equal(gameText('投影·不复往昔'),'Projection: Yesterday No More');
+assert.equal(gameText('失航机鲨·爆破'),'Wreck Shark: Blast');
+const fang=await read(`data/${meta.snapshot}/weapon/21010114.json`);
+assert(!/[一-龥]/.test(plain(fang.effect,paramsAt(fang.param,1))));
 assert.equal(translateText('资料首页'),'Home');assert.equal(translateText('声骸图鉴'),'Echo Catalog');
 assert.equal(translateText('共 5 条 / 187 条资料'),'5 of 187 entries');
 assert.equal(translateText('选择第 2 位角色'),'Select Resonator 2');
@@ -24,7 +25,7 @@ assert.equal(translateText('查看今汐档案'),'View Jinhsi profile');
 assert.equal(translateText('  今汐 / 长离 / 维里奈  '),'  Jinhsi / Changli / Verina  ');
 assert.equal(gameText('今汐'),'Jinhsi');
 const rue=await read(`data/${meta.snapshot}/weapon/21020107.json`);assert.equal(gameText(rue.effect),data.texts[rue.effect]);assert(data.texts[rue.effect].includes('fewer than'));
-assert(!/[\u4e00-\u9fff]/.test(translateText('花满梦土 / 重击·编织的梦之童话祈梦之愿治疗量 / Lv.10')));assert.equal(translateText('旧 · 3.8.1'),'Earlier · 3.8.1');
+assert(!/[\u4e00-\u9fff]/.test(translateText('花满梦土 / 重击·编织的梦之童话治疗量 / Lv.10')));assert.equal(translateText('旧 · 3.8.1'),'Earlier · 3.8.1');
 assert.equal(gameText('莉莉'),'Lily');assert.equal(gameText('安魂'),'Lullaby');
 assert.equal(translateText('同奏'),'Unison');
 const recommendations=await read('data/team-recommendations.json');

@@ -73,8 +73,12 @@ events.click({target:{closest:()=>({dataset:{tab:'chains'},hasAttribute:()=>fals
 assert(nodes.get('main').innerHTML.includes('共鸣链 6'));
 console.log('GitHub pilot checks passed: local data, source routing, independent skill levels, simple text, ascension stages, materials and chains.');
 
-location.hash='#beta';await winEvents.hashchange();assert.match(nodes.get('main').innerHTML,/#beta\/1213\?version=\d+\.\d+\.\d+(?:%2B\d+)?"/);
-location.hash='#beta/1304?version=3.7.50';await winEvents.hashchange();assert(nodes.get('main').innerHTML.includes('暂无该角色可展示的版本资料'));
+location.hash='#beta';await winEvents.hashchange();assert(!nodes.get('main').innerHTML.includes('#beta/1213?'));
+for(const [preview,live] of [['beta/1213','character/1213'],['beta-echo/6000226','echo/6000226'],['beta-weapon/80080010','weapon/80080010']]){
+ location.hash='#'+preview+'?version=4.0.0%2B2';await winEvents.hashchange();
+ assert.equal(location.hash,'#'+live);
+ assert(!nodes.get('main').innerHTML.includes('暂时无法打开资料'));
+}
 location.hash='#character/1506';await winEvents.hashchange();assert(nodes.get('main').innerHTML.includes('菲比'));assert(nodes.get('main').innerHTML.includes('衍射'));assert(!nodes.get('main').innerHTML.includes('JINHSI'));
 console.log('All-character layout and released-version beta exclusion checks passed.');
 

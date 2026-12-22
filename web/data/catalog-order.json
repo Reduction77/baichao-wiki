@@ -2,9 +2,9 @@
   "schema": 1,
   "source": {
     "repository": "Arikatsu/WutheringWaves_Data",
-    "commit": "a96f6c6e87717d528a340de37374d9fc5a5ba563",
-    "gameVersion": "3.8.0",
-    "resourceVersion": "3.8.9",
+    "commit": "fb2fb23e26d5b6ccbae1c5a871e5262ce4704344",
+    "gameVersion": "4.0.0",
+    "resourceVersion": "4.0.8",
     "status": "Release"
   },
   "notes": "Characters use game role display priority checked against release sequence; weapons use first release snapshot and first convene sequence; echoes use first confirmed release snapshot. Entries introduced in the same snapshot have stable name order; no release dates are invented.",
@@ -836,6 +836,42 @@
         "resourceVersion": "3.8.9"
       },
       "readmeSha256": "84d6c14157b53f175ea589628c3b45e037896dd2b0ab42fadc3e60292f1897eb"
+    },
+    {
+      "version": "4.0",
+      "commit": "fb2fb23e26d5b6ccbae1c5a871e5262ce4704344",
+      "path": "BinData/weapon/weaponconf.json",
+      "sha256": "a541f77e294ec3222ab9c3575ba8ef3d45c0853650a5a2cebe6975ca7e0c7e53",
+      "metadata": {
+        "status": "Release",
+        "gameVersion": "4.0.0",
+        "resourceVersion": "4.0.8"
+      },
+      "readmeSha256": "441c7a23401424b9a84dcdf986c21000d56b13764fd63fb99f48538e4f4e9823"
+    },
+    {
+      "version": "4.0",
+      "commit": "fb2fb23e26d5b6ccbae1c5a871e5262ce4704344",
+      "path": "BinData/weapon/weaponskin.json",
+      "sha256": "33df5ab88bae58ed31b2dbe69dc2be09784d75ea3c156140508255c71f045b00",
+      "metadata": {
+        "status": "Release",
+        "gameVersion": "4.0.0",
+        "resourceVersion": "4.0.8"
+      },
+      "readmeSha256": "441c7a23401424b9a84dcdf986c21000d56b13764fd63fb99f48538e4f4e9823"
+    },
+    {
+      "version": "4.0",
+      "commit": "fb2fb23e26d5b6ccbae1c5a871e5262ce4704344",
+      "path": "BinData/phantom/phantomitem.json",
+      "sha256": "e5d551679026c3b77004df13888e823d9ea6d667667b85d5fd064f366ef9f238",
+      "metadata": {
+        "status": "Release",
+        "gameVersion": "4.0.0",
+        "resourceVersion": "4.0.8"
+      },
+      "readmeSha256": "441c7a23401424b9a84dcdf986c21000d56b13764fd63fb99f48538e4f4e9823"
     }
   ],
   "character": {
@@ -1033,6 +1069,12 @@
     },
     "1512": {
       "order": 61
+    },
+    "1513": {
+      "order": 63
+    },
+    "1213": {
+      "order": 62
     }
   },
   "weapon": {
@@ -1130,6 +1172,10 @@
     },
     "21010104": {
       "version": "2.6",
+      "order": 0
+    },
+    "21010114": {
+      "version": "4.0",
       "order": 0
     },
     "21020011": {
@@ -1320,9 +1366,17 @@
       "version": "1.0",
       "order": 0
     },
+    "21030076": {
+      "version": "3.8",
+      "order": 200090
+    },
     "21030084": {
       "version": "1.3",
       "order": 0
+    },
+    "21030086": {
+      "version": "4.0",
+      "order": 200100
     },
     "21030094": {
       "version": "2.0",
@@ -1410,7 +1464,7 @@
     },
     "21040084": {
       "version": "1.3",
-      "order": 0
+      "order": 200097
     },
     "21040094": {
       "version": "2.0",
@@ -1532,6 +1586,10 @@
       "version": "3.7",
       "order": 200084
     },
+    "21050126": {
+      "version": "4.0",
+      "order": 200097
+    },
     "80080001": {
       "version": "1.4",
       "order": 0
@@ -1568,9 +1626,9 @@
       "version": "3.6",
       "order": 0
     },
-    "21030076": {
-      "version": "3.8",
-      "order": 200090
+    "80080010": {
+      "version": "4.0",
+      "order": 0
     }
   },
   "echo": {
@@ -1910,6 +1968,10 @@
       "version": "2.6",
       "order": 0
     },
+    "6000145": {
+      "version": "3.8",
+      "order": 0
+    },
     "6000160": {
       "version": "2.6",
       "order": 0
@@ -2174,6 +2236,110 @@
       "version": "3.7",
       "order": 0
     },
+    "6000226": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6000227": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6000228": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6000229": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6000230": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6000231": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6000232": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6000233": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6000234": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6000235": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6000236": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6000237": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6000238": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6000239": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6000240": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6000241": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6000242": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6000243": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6000244": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6000245": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6000246": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6000252": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6010052": {
+      "version": "3.8",
+      "order": 0
+    },
+    "6010197": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6010234": {
+      "version": "4.0",
+      "order": 0
+    },
+    "6010236": {
+      "version": "4.0",
+      "order": 0
+    },
     "390070051": {
       "version": "1.0",
       "order": 0
@@ -2320,14 +2486,6 @@
     },
     "390080007": {
       "version": "1.0",
-      "order": 0
-    },
-    "6000145": {
-      "version": "3.8",
-      "order": 0
-    },
-    "6010052": {
-      "version": "3.8",
       "order": 0
     },
     "390180010": {

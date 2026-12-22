@@ -1,22 +1,42 @@
 {
-  "snapshot": "20261112T153454-38796",
-  "sha256": "ec7c634090cde08a68555611c9be020a9865cc4f78014c6bc955eadc08e28530",
+  "snapshot": "20261222T105709-7116",
+  "sha256": "43584d08b249e71508f4094a053acbf87c01a0ed6f4932d473d0e8fe9604898e",
   "fragments": [
     {
       "file": "data.000.bin",
-      "sha256": "daa0b06e1b7ef47fe5fdd8a839845971843ff61209dad6abf5cb04194121b849"
+      "sha256": "615db1e65b7c2bc72e154b762bf823ba270010facb6b38aba7beb641ec335a01"
     },
     {
       "file": "data.001.bin",
-      "sha256": "9fc199a9ca3ebf04c78a652fd550b4882e088ec345198377ef99bb3a891a247e"
+      "sha256": "c224870b39fedc6c067137577916569206bba5c8c46daf40255d5d071a2e8488"
     },
     {
       "file": "data.002.bin",
-      "sha256": "9249104d4ada7de309a861d83051fb07532b51f5533fca5d2cf16d1e2f883697"
+      "sha256": "e6d7b3b29f2437147ccb89191e39e8f9f954a14889299fb69113548388f309dc"
     },
     {
       "file": "data.003.bin",
-      "sha256": "e8f563c834ea03b74757d42ac54c700533f567ced3d0d284456ea9e59b7509f6"
+      "sha256": "a90c3c9c7ccddf53c8a33f7f738edcd87a4bafd2f4e456331a73d271a56719fc"
+    },
+    {
+      "file": "data.004.bin",
+      "sha256": "4c6ffc379d6b01e0d4f850e1be63398e2991c0129f944905a6ec75f38488a826"
+    },
+    {
+      "file": "data.005.bin",
+      "sha256": "66e92203a26e8eb090e014188b8fd40b88f37e98d86246db14d182a70b5344c2"
+    },
+    {
+      "file": "data.006.bin",
+      "sha256": "126c94ebfdccf424e5bfc08861822a9fb417b5132591b3a4b54fc71eb0f19afe"
+    },
+    {
+      "file": "data.007.bin",
+      "sha256": "82ac81f62eeb0c6c51d9831976f202ab214b2824db63f57898aff1d601689a8d"
+    },
+    {
+      "file": "data.008.bin",
+      "sha256": "bc4f52753702536f12c1483b016ca2620bd3a52204f662cbd25bc1ded57dea8b"
     }
   ]
 }

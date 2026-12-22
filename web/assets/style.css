@@ -37,3 +37,5 @@
 
 @media(prefers-reduced-motion:reduce){.compare-chevron,.compare-chevron::before{transition:none}}
 .tabs .tab-list{display:flex;gap:8px}.tabs .tab-jump{margin-left:auto;flex:0 0 auto;color:#dfc8ff;border-color:#705b8b}.version-compare{scroll-margin-top:90px}
+
+nav a[hidden]{display:none}

@@ -9,7 +9,7 @@ from sync_data import image_url
 from echo_names import apply_notice
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-VERSION='3.8.1'
+VERSION=None
 CHAR_FIELDS=['id','rarity','weapon','element','tag','name','desc','icon','background','chara_info','stats','skill_trees','skill_branches','chains','ascensions']
 WEAPON_FIELDS=['id','rarity','type','name','desc','icon','stats','effect','effect_name','param','ascensions','skin']
 ECHO_FIELDS=['id','rarity','name','icon','code','type','intensity','intensity_code','place','skill','group','phantom']
@@ -25,7 +25,7 @@ def write(path,data):
 
 def main():
  global VERSION
- ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--source-dir',type=pathlib.Path,required=True);ap.add_argument('--retry-missing-images',action='store_true');ap.add_argument('--version',default=VERSION);ap.add_argument('--manifest',type=pathlib.Path);args=ap.parse_args()
+ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--source-dir',type=pathlib.Path,required=True);ap.add_argument('--retry-missing-images',action='store_true');ap.add_argument('--version',required=True);ap.add_argument('--manifest',type=pathlib.Path);args=ap.parse_args()
  if not SNAPSHOT_VERSION.fullmatch(args.version):raise ValueError('Expected a three-part game version with an optional numeric revision')
  VERSION=args.version
  manifest=json.loads(args.manifest.read_text(encoding='utf-8-sig'))['ww'] if args.manifest else None

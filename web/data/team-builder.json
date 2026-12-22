@@ -2,13 +2,13 @@
   "schema": 1,
   "source": {
     "repository": "Arikatsu/WutheringWaves_Data",
-    "commit": "a96f6c6e87717d528a340de37374d9fc5a5ba563",
-    "gameVersion": "3.8.0",
-    "resourceVersion": "3.8.9",
+    "commit": "fb2fb23e26d5b6ccbae1c5a871e5262ce4704344",
+    "gameVersion": "4.0.0",
+    "resourceVersion": "4.0.8",
     "locale": "zh-Hans",
     "scope": "文字、属性、技能倍率、共鸣链、武器效果、声骸技能与材料均由 GitHub 原始配置生成。图片沿用本站保存的本地图像快照。"
   },
-  "version": "3.8",
+  "version": "4.0",
   "aliases": {
     "1102": "1102",
     "1103": "1103",
@@ -30,6 +30,7 @@
     "1210": "1210",
     "1211": "1211",
     "1212": "1212",
+    "1213": "1213",
     "1301": "1301",
     "1302": "1302",
     "1303": "1303",
@@ -65,6 +66,8 @@
     "1509": "1509",
     "1510": "1510",
     "1511": "1511",
+    "1512": "1512",
+    "1513": "1513",
     "1601": "1601",
     "1602": "1602",
     "1603": "1603",
@@ -73,8 +76,7 @@
     "1606": "1606",
     "1607": "1607",
     "1608": "1608",
-    "1610": "1610",
-    "1512": "1512"
+    "1610": "1610"
   },
   "characters": [
     {
@@ -612,6 +614,36 @@
       ],
       "primary": "main",
       "releaseOrder": 58
+    },
+    {
+      "zh": "安娜",
+      "en": "Anna",
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_78_UI.T_IconRoleHead256_78_UI",
+      "background": "/Game/Aki/UI/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_Anna_UI.T_IconRole_Pile_Anna_UI",
+      "rank": 5,
+      "element": 2,
+      "weapon": 5,
+      "id": "1213",
+      "name": "安娜",
+      "pinyinInitials": "an",
+      "aliases": [
+        "1213"
+      ],
+      "family": "1213",
+      "tags": [
+        "快速协奏",
+        "普攻伤害",
+        "伤害加深",
+        "普攻伤害加深",
+        "谐度破坏增幅",
+        "恒谐响应",
+        "震谐响应"
+      ],
+      "roles": [
+        "support"
+      ],
+      "primary": "support",
+      "releaseOrder": 62
     },
     {
       "zh": "卡卡罗",
@@ -1475,6 +1507,62 @@
       "releaseOrder": 53
     },
     {
+      "zh": "莉莉",
+      "en": "Lily",
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_77_UI.T_IconRoleHead256_77_UI",
+      "background": "/Game/Aki/UI/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_Lili_UI.T_IconRole_Pile_Lili_UI",
+      "rank": 5,
+      "element": 5,
+      "weapon": 3,
+      "id": "1512",
+      "name": "莉莉",
+      "pinyinInitials": "ll",
+      "aliases": [
+        "1512"
+      ],
+      "family": "1512",
+      "tags": [
+        "生存治疗",
+        "牵引",
+        "伤害加深"
+      ],
+      "roles": [
+        "support",
+        "sustain"
+      ],
+      "primary": "sustain",
+      "releaseOrder": 61
+    },
+    {
+      "zh": "露希尔",
+      "en": "Lucielle",
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_79_UI.T_IconRoleHead256_79_UI",
+      "background": "/Game/Aki/UI/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_LuXiEr_UI.T_IconRole_Pile_LuXiEr_UI",
+      "rank": 5,
+      "element": 5,
+      "weapon": 3,
+      "id": "1513",
+      "name": "露希尔",
+      "pinyinInitials": "lxe",
+      "aliases": [
+        "1513"
+      ],
+      "family": "1513",
+      "tags": [
+        "生存治疗",
+        "伤害加深",
+        "偏谐值累积效率",
+        "震谐响应",
+        "恒谐响应"
+      ],
+      "roles": [
+        "support",
+        "sustain"
+      ],
+      "primary": "sustain",
+      "releaseOrder": 63
+    },
+    {
       "zh": "桃祈",
       "en": "Taoqi",
       "icon": "/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_9_UI.T_IconRoleHead256_9_UI",
@@ -1690,33 +1778,6 @@
       ],
       "primary": "main",
       "releaseOrder": 55
-    },
-    {
-      "zh": "莉莉",
-      "en": "Lily",
-      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_77_UI.T_IconRoleHead256_77_UI",
-      "background": "/Game/Aki/UI/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_Lili_UI.T_IconRole_Pile_Lili_UI",
-      "rank": 5,
-      "element": 5,
-      "weapon": 3,
-      "id": "1512",
-      "name": "莉莉",
-      "pinyinInitials": "ll",
-      "aliases": [
-        "1512"
-      ],
-      "family": "1512",
-      "tags": [
-        "生存治疗",
-        "牵引",
-        "伤害加深"
-      ],
-      "roles": [
-        "support",
-        "sustain"
-      ],
-      "primary": "sustain",
-      "releaseOrder": 61
     }
   ]
 }

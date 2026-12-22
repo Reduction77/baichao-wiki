@@ -94,6 +94,10 @@ def build(data,scope):
  items={str(i):{'name':text(item_rows[i]['Name']),'icon':item_rows[i]['Icon']} for i in sorted(used)}
  return details,catalog,items,sonatas,limitations
 
+def new_echo_ids(phantoms,scope):
+ # Raw configuration includes historical variants outside the public catalog.
+ return sorted({x['MonsterId'] for x in phantoms}-set(scope['echo'])-set(scope.get('excludedEchoIds',[])))
+
 def main():
  parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--compare',action='store_true');parser.add_argument('--compare-snapshot',type=pathlib.Path);parser.add_argument('--source-config',type=pathlib.Path,default=ROOT/'tools/github_source.json');parser.add_argument('--preview',action='store_true',help='Write candidate snapshot and report without changing the live index');args=parser.parse_args()
  source=config(args.source_config);verify(source);commit=source['commit'];repo=source['repository']
@@ -108,6 +112,7 @@ def main():
  for ident in release_echo_ids(source,data['phantoms']):
   if ident not in scope['echo']:scope['echo'].append(ident)
  coverage={'newCharacters':sorted({x['RoleId'] for x in data['favor']}-set(scope['character'])),'newWeapons':sorted(({x['ItemId'] for x in data['weapons']}|{x['Id'] for x in data['skins']})-set(scope['weapon']))}
+ coverage['newEchoes']=new_echo_ids(data['phantoms'],scope)
  if any(coverage.values()) and not args.preview:raise ValueError('Update catalog scope before publishing newly discovered entries: '+json.dumps(coverage))
  details,catalog,items,sonatas,limitations=build(data,scope)
  if source['gameVersion'].startswith(NOTICE['series']+'.'):

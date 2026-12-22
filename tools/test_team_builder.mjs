@@ -78,6 +78,9 @@ for(const query of ['Lucilla','瑟菈','1109','lsl'])assert.deepEqual(searchRost
 assert.deepEqual(searchRoster('jx'),['1304','1405']);
 assert.deepEqual(searchRoster('pbz'),rover.map(p=>p.id).sort());
 for(const query of ['pbzdd','导电','1310'])assert.deepEqual(searchRoster(query),['1309']);
+for(const [id,name,initials] of [['1213','安娜','an'],['1513','露希尔','lxe']]){
+ for(const query of [name,initials,id])assert(searchRoster(query).includes(id),query);
+}
 assert.deepEqual(searchRoster('没有这个角色'),[]);
 root.handlers.change({target:{id:'tb-element',value:String(jinhsi.element)}});
 assert.deepEqual(searchRoster('jx'),['1304']);
@@ -87,7 +90,7 @@ for(const id of ['tb-element','tb-role'])root.handlers.change({target:{id,value:
 assert.equal(searchRoster('').length,profiles.characters.length);
 const click=async(tb,extra={})=>root.handlers.click({target:{closest:()=>({dataset:{tb,...extra}})}});
 const roleFilter=nodes.get('#tb-role');roleFilter.value='main';roleFilter.focus();root.handlers.change({target:roleFilter});assert.equal(document.activeElement,roleFilter,'Filter redraw must preserve focus');roleFilter.value='';root.handlers.change({target:roleFilter});
-assert(root.innerHTML.includes('矩阵模式'));assert(root.innerHTML.includes('61 个角色形态'));
+assert(root.innerHTML.includes('矩阵模式'));assert(root.innerHTML.includes(profiles.characters.length+' 个角色形态'));
 await click('pick',{id:'1304'});
 assert(root.innerHTML.includes('已收录完整配队'));assert(root.innerHTML.includes('bilibili.com/video/'));assert(!root.innerHTML.includes('伤害加深匹配'));
 assert(root.innerHTML.includes('href="#character/1105"'));
@@ -110,7 +113,7 @@ await click('confirm-import');assert(root.innerHTML.includes('&lt;script&gt;unsa
 await click('clear-teams');assert.equal(builder.getState().teams.length,1);await click('cancel-dialog');assert.equal(builder.getState().teams.length,1);assert.equal(document.activeElement.dataset.tb,'clear-teams','Closing a dialog must return focus to its trigger');
 await click('clear-teams');await click('confirm-clear');assert.equal(builder.getState().teams.length,0);
 const reopened=createTeamBuilder({profiles,img:()=>'',storage});reopened.mount(new Node());assert.deepEqual(reopened.getState(),builder.getState());
-console.log('Team builder checks passed: 61 profiles, bidirectional recommendations, shared Rover quota, matrix budgets, ordering, persistence, safe import, links and UI events.');
+console.log('Team builder checks passed: released profiles, bidirectional recommendations, shared Rover quota, matrix budgets, ordering, persistence, safe import, links and UI events.');
 
 const editableRoot=new Node(),editableStorage=new Map(),editable=createTeamBuilder({profiles,img:()=>'',storage:{getItem:k=>editableStorage.get(k),setItem:(k,v)=>editableStorage.set(k,v)}});editable.mount(editableRoot);
 const editClick=async(tb,extra={})=>editableRoot.handlers.click({target:{closest:()=>({dataset:{tb,...extra}})}});

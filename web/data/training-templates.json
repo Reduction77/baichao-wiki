@@ -420,6 +420,27 @@
       "src": "data/20261013T031747-2/images/e4498e0b2d13bee2b0e47213.webp",
       "element": 6,
       "family": "1610"
+    },
+    {
+      "id": "1213",
+      "name": "安娜",
+      "src": "assets/github-media/e395c25218866bda95e9ac04.webp",
+      "element": 2,
+      "family": "1213"
+    },
+    {
+      "id": "1512",
+      "name": "莉莉",
+      "src": "assets/github-media/5b6c2c6c0b5b505506247043.webp",
+      "element": 5,
+      "family": "1512"
+    },
+    {
+      "id": "1513",
+      "name": "露希尔",
+      "src": "assets/github-media/20a14d59a25afb122bc2b2b5.webp",
+      "element": 5,
+      "family": "1513"
     }
   ]
 }
