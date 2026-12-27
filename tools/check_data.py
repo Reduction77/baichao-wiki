@@ -48,6 +48,16 @@ if meta.get('provenance'):
         if isinstance(rows,dict) and rows.get('status')=='new':continue
         for row in rows:
             if not 0<=row['matched']<=row['checked']:errors.append('Invalid comparison report: '+kind+'/'+row['label'])
+weapons=json.loads((folder/'weapon.json').read_bytes())
+acquisitions=json.loads((web/'data/weapon-acquisition.json').read_bytes())
+for ident,info in acquisitions.items():
+    if ident not in weapons:errors.append('Unknown weapon acquisition ID: '+ident)
+    if not info.get('source','').startswith('https://'):errors.append('Invalid weapon source: '+ident)
+    for lang in ('zh','en'):
+        fields=info.get(lang,{})
+        if not fields.get('method') or set(fields)-{'method','availability','requirements'} or not all(isinstance(v,str) and v.strip() for v in fields.values()):
+            errors.append('Invalid weapon acquisition: '+ident+'/'+lang)
+    if info['zh'].keys()!=info['en'].keys():errors.append('Incomplete acquisition translation: '+ident)
 for url,ref in images.items():
     f=web/ref
     if not f.is_file():errors.append(ref+': image missing');continue

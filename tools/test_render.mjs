@@ -11,12 +11,13 @@ globalThis.location={hash:'#home'};
 globalThis.history={replaceState:(_a,_b,url)=>location.hash=url};
 globalThis.window={addEventListener:(n,f)=>winEvents[n]=f,scrollY:0,scrollTo(x,y){this.scrollY=y;}};
 const storage=new Map();globalThis.localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)};
-globalThis.fetch=async uri=>{assert(!/^https?:/.test(uri),'Site must use local data');try{return {ok:true,status:200,json:async()=>JSON.parse(await fs.readFile(path.join(web,uri),'utf8'))};}catch{return {ok:false,status:404};}};
+globalThis.fetch=async uri=>{assert(!/^https?:/.test(uri),'Site must use local data');try{if(uri.endsWith('.gz'))return new Response(await fs.readFile(path.join(web,uri)));return {ok:true,status:200,json:async()=>JSON.parse(await fs.readFile(path.join(web,uri),'utf8'))};}catch{return {ok:false,status:404};}};
 await import('../web/assets/app.js');
 const meta=JSON.parse(await fs.readFile(path.join(web,'data/index.json'),'utf8'));
 const registry=JSON.parse(await fs.readFile(path.join(web,'data/beta/index.json'),'utf8'));
-const {catalogEntries}=await import('../web/assets/catalog-order.js');
+const {catalogEntries,betaVersionsForKind}=await import('../web/assets/catalog-order.js');
 assert(nodes.get('main').innerHTML.includes('探索每一段旅程'));
+const acquisitions=JSON.parse(await fs.readFile(path.join(web,'data/weapon-acquisition.json')));
 let count=0;
 for(const kind of ['character','weapon','echo']){
  const list=JSON.parse(await fs.readFile(path.join(web,'data',meta.snapshot,kind+'.json'),'utf8'));
@@ -26,6 +27,23 @@ for(const kind of ['character','weapon','echo']){
   const html=nodes.get('main').innerHTML;
   assert(!html.includes('暂时无法打开资料'),kind+'/'+id+' failed');
   assert(html.includes(kind==='character'?'pilot-top':'detail-hero'),kind+'/'+id+' hero missing');
+  if(kind==='weapon'){
+   assert.equal(html.includes('class="panel weapon-acquisition"'),!!acquisitions[id]);
+   if(id==='21010114'){
+    assert.equal(entry.zh,'旧齿');assert.equal(entry.type,1);assert.equal(entry.rank,4);
+    assert(html.includes('完成奇谭任务「风沙散于荒野」获得。'));
+    assert(html.includes('2027年1月14日10:00（服务器时间），永久开放。'));
+    assert(html.includes('协助安娜进行第二次竞拍')&&html.includes('接取卡卡罗的飞讯'));
+    assert(html.includes('https://mc.kurogames.com/main/news/detail/6045'));
+    assert(html.indexOf('获取方式')<html.indexOf('基础属性'));
+    const {setLanguage}=await import('../web/assets/i18n.js?v=20261103-wiki1');
+    await setLanguage('en');
+    const en=nodes.get('main').innerHTML;
+    for(const part of ['How to obtain','Dust on the Old Trail','January 14, 2027','server time','Help Anna with the second bid','Calcharo'])assert(en.includes(part),part);
+    assert(!en.includes('风沙散于荒野'));
+    await setLanguage('zh');assert(nodes.get('main').innerHTML.includes('风沙散于荒野'));
+   }
+  }
   count++;
  }
 }
@@ -73,11 +91,16 @@ events.click({target:{closest:()=>({dataset:{tab:'chains'},hasAttribute:()=>fals
 assert(nodes.get('main').innerHTML.includes('共鸣链 6'));
 console.log('GitHub pilot checks passed: local data, source routing, independent skill levels, simple text, ascension stages, materials and chains.');
 
-location.hash='#beta';await winEvents.hashchange();assert(!nodes.get('main').innerHTML.includes('#beta/1213?'));
+location.hash='#beta';await winEvents.hashchange();assert(!nodes.get('main').innerHTML.includes('?version=4.0.'));
 for(const [preview,live] of [['beta/1213','character/1213'],['beta-echo/6000226','echo/6000226'],['beta-weapon/80080010','weapon/80080010']]){
  location.hash='#'+preview+'?version=4.0.0%2B2';await winEvents.hashchange();
- assert.equal(location.hash,'#'+live);
- assert(!nodes.get('main').innerHTML.includes('暂时无法打开资料'));
+ const [kind,id]=live.split('/');
+ if(betaVersionsForKind(registry,kind,id).length){
+  assert(nodes.get('main').innerHTML.includes('该版本资料不可用'));
+ }else{
+  assert.equal(location.hash,'#'+live);
+  assert(!nodes.get('main').innerHTML.includes('暂时无法打开资料'));
+ }
 }
 location.hash='#character/1506';await winEvents.hashchange();assert(nodes.get('main').innerHTML.includes('菲比'));assert(nodes.get('main').innerHTML.includes('衍射'));assert(!nodes.get('main').innerHTML.includes('JINHSI'));
 console.log('All-character layout and released-version beta exclusion checks passed.');

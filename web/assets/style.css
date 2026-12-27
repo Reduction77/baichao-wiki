@@ -39,3 +39,16 @@
 .tabs .tab-list{display:flex;gap:8px}.tabs .tab-jump{margin-left:auto;flex:0 0 auto;color:#dfc8ff;border-color:#705b8b}.version-compare{scroll-margin-top:90px}
 
 nav a[hidden]{display:none}
+
+.weapon-acquisition > div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.weapon-acquisition h2{margin:0}
+.weapon-acquisition a{color:var(--blue);font-size:13px}
+.weapon-acquisition a:hover{text-decoration:underline}
+.weapon-acquisition p{margin:10px 0 14px}
+.weapon-acquisition dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;border-top:1px solid var(--line);margin:0;padding-top:14px;font-size:14px}
+.weapon-acquisition dt{color:var(--muted)}
+.weapon-acquisition dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:600px){
+ .weapon-acquisition dl{grid-template-columns:1fr;gap:3px}
+ .weapon-acquisition dt:not(:first-child){margin-top:8px}
+}

@@ -2,6 +2,7 @@
 """Package the pinned game's official English strings for offline language switching."""
 import gzip,hashlib,json,pathlib,re
 from import_github_character import fetch
+from beta_versions import released_version, series
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 web=ROOT/'web';meta=json.loads((web/'data/index.json').read_text(encoding='utf-8'))
@@ -30,7 +31,9 @@ for item in json.loads((folder/'sonatas.json').read_text(encoding='utf-8')).valu
     if item['name'].get('en'):names[item['name']['zh']]=item['name']['en']
 texts.update(names)
 beta_sources=[];beta_inline={};snapshot_texts={}
-for version in json.loads((web/'data/beta/index.json').read_text(encoding='utf-8')).get('versions',[]):
+registry=json.loads((web/'data/beta/index.json').read_bytes())
+previews=[v for v in registry['versions'] if series(v['gameVersion'])>series(released_version(meta))]
+for version in previews:
     if not version.get('languageFile'):continue
     path=web/version['languageFile'];overlay=json.loads(path.read_text(encoding='utf-8'))
     snapshot_texts[version['gameVersion']]=overlay['texts']
@@ -44,7 +47,7 @@ if any(existing.get(key) for key in ['characters','weapons','texts']):
     beta_sources.append({'source':existing['source']['name'],'version':existing['source']['version'],'sha256':hashlib.sha256((ROOT/'tools/data/existing-entry-completions.json').read_bytes()).hexdigest()})
 # Comparison rows combine source names with UI labels; archive their complete
 # labels so English mode also covers paths containing several skill names.
-for version in json.loads((web/'data/beta/index.json').read_text(encoding='utf-8')).get('versions',[]):
+for version in previews:
     v=version['gameVersion']
     texts['旧 · '+v]='Earlier · '+v;texts['新 · '+v]='Later · '+v
     for ident in version.get('characters',[]):

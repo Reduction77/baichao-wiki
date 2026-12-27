@@ -6,7 +6,7 @@
 
 更新与配队视频库分别维护。正常访问使用已保存的数据和图片，不请求上游配置。
 
-正式服更新使用 `python3 tools/import_github_archive.py`，随后运行 `python3 tools/build_catalog_order.py` 与 `python3 tools/build_team_profiles.py`，检查正式服状态、配置结构、图片覆盖和测试服排除情况。完整操作及打包流程见 [README](../README.md)。
+正式服更新在解包后使用 `python3 tools/build_release.py --source-config .cache/candidate-source.json`。构建会检查来源、图鉴、图片和配队，按正式游戏主次版本清理预览。通过所有测试后才安装新资料。完整操作及打包流程见 [README](../README.md)。
 
 更新检查结果位于 `web/data/source-status.json`，不会自动替换当前资料。配队配置维护方式见 README 的配队工作台部分。
 

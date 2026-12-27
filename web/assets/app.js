@@ -52,13 +52,40 @@ function teamCards(list){return list.length?`<div class="team-list">${list.map(t
 function teamLibrary(params){const id=params.get('character')||'',list=teams.filter(t=>!id||t.characters.map(String).includes(id)),ids=new Set(teams.flatMap(t=>t.characters.map(String)));return header('配队与演示视频','TEAM ROTATIONS','查看三人配队、角色攻略与启动轴、循环轴视频。')+`<div class="tb-entry-links"><a class="button primary" href="#team-builder">打开配队工作台 →</a><label class="team-filter">筛选角色 <select id="team-character" aria-label="筛选配队视频角色"><option value="">全部角色</option>${db.character.filter(c=>ids.has(c.id)).map(c=>`<option value="${c.id}" ${id===c.id?'selected':''}>${esc(c.zh)}</option>`).join('')}</select></label></div>`+teamCards(list);}
 
 function detailContent(d,kind){if(kind==='character'){if(tab==='overview')return statPanel(d,kind)+`<div class="panel"><h2>共鸣者档案</h2><div class="prose">${Object.entries(d.chara_info||{}).map(([k,v])=>`${{birth:'生日',sex:'性别',country:'地区',influence:'所属',cv_name_cn:'中文配音',cv_name_jp:'日文配音',cv_name_en:'英文配音',cv_name_ko:'韩文配音'}[k]||k}：${plain(v)}`).map(esc).join('\n')}</div></div>`;if(tab==='chains')return Object.entries(d.chains||{}).map(([i,c])=>`<article class="panel"><span class="chain-num">共鸣链 ${i}</span><h3>${esc(c.name)}</h3><div class="prose">${rich(c.desc,c.param)}</div></article>`).join('');if(tab==='materials')return materials(d);if(tab==='teams')return teamCards(teams.filter(t=>(t.characters||[]).map(String).includes(String(d.id))));return skills(d);}
-if(kind==='weapon'){if(d.skin===true)return '<p class="stat-note">武器投影，仅改变武器外观。</p>';if(tab==='materials')return materials(d);return statPanel(d,kind)+`<div class="panel"><div class="control-row"><h2 style="margin:0">${esc(d.effect_name||'武器效果')}</h2><label>谐振 <select data-control="refine">${selectOptions(5,refine)}</select></label></div><div class="prose">${esc(plain(d.effect,paramsAt(d.param,refine)))}</div></div>`;}
+if(kind==='weapon'){
+ if(tab==='materials')return materials(d);
+ const acquisition=acquisitionPanel(d.acquisition);
+ if(d.skin===true)return acquisition+'<p class="stat-note">武器投影，仅改变武器外观。</p>';
+ return acquisition+statPanel(d,kind)+`<div class="panel"><div class="control-row"><h2 style="margin:0">${esc(d.effect_name||'武器效果')}</h2><label>谐振 <select data-control="refine">${selectOptions(5,refine)}</select></label></div><div class="prose">${esc(plain(d.effect,paramsAt(d.param,refine)))}</div></div>`;}
 const phantom=d.versionSource&&d.phantom;
 const phantomPanel=phantom?`<div class="panel"><h2>异相</h2>${images[imageLookupKey(phantom.icon)]?img(phantom.icon,'异相'):''}<p>${esc(phantom.name==='Stay tuned'?'名称待公开':phantom.name)}</p></div>`:'';
 return phantomPanel+`<div class="panel"><div class="control-row"><h2 style="margin:0">声骸技能</h2><label>品质 <select data-control="echoRarity">${(d.rarity||[2,3,4,5]).map(r=>`<option value="${r}" ${r===echoRarity?'selected':''}>${r}★</option>`).join('')}</select></label></div><div class="prose">${esc(plain(d.skill?.desc,d.skill?.param?.[echoRarity-1]||[]))}</div></div>`+Object.values(d.group||{}).map(g=>`<div class="panel"><h3>${esc(g.name)}</h3>${Object.entries(g.set||{}).map(([n,s])=>`<p class="prose"><strong>${esc(n)} 件套：</strong>${esc(plain(s.desc,s.param))}</p>`).join('')}</div>`).join('');}
 function detailPage(d,kind){d=localizedPreview(d);if(kind==='character'||kind==='beta'){const github=!!d.provenance;const sourceFooter=github?`<div class="notice pilot-provenance"><strong>本页数据来源</strong><p>${esc(d.provenance.scope)}</p><a href="https://github.com/${esc(d.provenance.repository)}/tree/${esc(d.provenance.commit)}" target="_blank" rel="noopener noreferrer">查看固定版本的 GitHub 原始配置 ↗</a></div>`:kind==='beta'?`<div class="notice"><strong>版本资料 ${esc(betaContext.to)}</strong><p>技能与数值以官方正式发布为准。来源：${esc(betaContext.versions.find(v=>v.gameVersion===betaContext.to)?.source||'所收录版本资料')}</p></div>`:sourceLink(kind,d.id);return versionNotice(d)+characterPage(d,{img,statPanel,materials,teamCards,teams,tab,skillLevel,simple,levels:skillLevels,version:meta.version,entry:(kind==='beta'?betaContext.versions.find(v=>v.gameVersion===betaContext.to)?.index?.[d.id]:null)||db.character.find(x=>x.id===String(d.id)),sourceFooter,actions:favButton('character',d.id,true)+(kind==='beta'?'':`<a class="button" href="#team-builder?character=${encodeURIComponent(d.id)}">用此角色配队 ↗</a>`),betaVersion:kind==='beta'?betaContext.to:null,comparison:kind==='beta'?comparisonPanel(betaContext.versions,betaContext.from,betaContext.to,localizedPreview(betaContext.before),d,diffState):''});}const rank=Array.isArray(d.rarity)?Math.max(...d.rarity):d.rarity;const tags=kind==='character'?[elements[d.element],weapons[d.weapon],...Object.values(d.tag||{}).map(t=>t.name)]:kind==='weapon'?[weapons[d.type]]:[d.intensity,d.place,d.type];const tabs=kind==='character'?{skills:'技能与倍率',overview:'基础属性',chains:'共鸣链',materials:'突破材料',teams:'配队视频'}:kind==='weapon'?(d.skin===true?{overview:'外观'}:{overview:'属性与效果',materials:'突破材料'}):{overview:'技能与合鸣'};return versionNotice(d)+`<div class="breadcrumb"><a href="#${kind}">${names[kind]}图鉴</a> ／ ${esc(d.name)}</div><section class="detail-hero"><div>${img(kind==='character'?d.background:d.icon,d.name,'detail-portrait')}</div><div><span class="stars">${'★'.repeat(Math.min(rank||0,5))}</span><h1>${esc(d.name)}</h1><div class="labels">${tags.filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}</div>${kind==='echo'?`<p class="echo-code">编号：${esc(d.code||d.id)} · COST ${echoCost(d)??'—'}</p>`:`<p>${esc(plain(d.desc||''))}</p>`}<div class="detail-actions">${favButton(kind,d.id,true)}</div></div></section><div class="tabs" role="tablist" aria-label="资料分类">${Object.entries(tabs).map(([k,n])=>`<button id="tab-${k}" role="tab" aria-selected="${tab===k}" aria-controls="detail-content" tabindex="${tab===k?0:-1}" data-tab="${k}" class="${tab===k?'active':''}">${n}</button>`).join('')}</div><div id="detail-content" role="tabpanel" aria-labelledby="tab-${tab}">${detailContent(d,kind)}</div>${sourceLink(kind,d.id,d.nameSource)}`;}
 async function loadJson(path){const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error(`资料读取失败（HTTP ${r.status}）：${path}`);return r.json();}
-async function getDetail(kind,id){const key=kind+':'+id;if(!cache.has(key))cache.set(key,await loadJson(`data/${meta.snapshot}/${kind}/${encodeURIComponent(id)}.json`));return cache.get(key);}
+let weaponAcquisitions;
+async function getDetail(kind,id){
+ const key=kind+':'+id;
+ if(!cache.has(key)){
+  const d=await loadJson(`data/${meta.snapshot}/${kind}/${encodeURIComponent(id)}.json`);
+  if(kind==='weapon'){
+   weaponAcquisitions??=await loadJson('data/weapon-acquisition.json');
+   d.acquisition=weaponAcquisitions[id];
+  }
+  cache.set(key,d);
+ }
+ return cache.get(key);
+}
+function acquisitionPanel(info){
+ if(!info)return '';
+ const en=getLanguage()==='en',copy=info[getLanguage()];
+ const labels=en?['How to obtain','Availability','Unlock requirements','Official announcement']:['获取方式','开放时间','解锁条件','官方公告'];
+ const rows=['availability','requirements'].map((key,i)=>copy[key]?`<dt>${labels[i+1]}</dt><dd>${esc(copy[key])}</dd>`:'').join('');
+ const link=info.source?.startsWith('https://')?`<a href="${esc(info.source)}" target="_blank" rel="noopener noreferrer">${labels[3]} ↗</a>`:'';
+ return `<section class="panel weapon-acquisition" data-original-text>
+  <div><h2>${labels[0]}</h2>${link}</div>
+  <p>${esc(copy.method)}</p>${rows?`<dl>${rows}</dl>`:''}
+ </section>`;
+}
 function about(){return `${header('关于白潮','ABOUT THE ARCHIVE','按版本整理的鸣潮资料档案。')}<div class="about-grid"><div class="panel"><h2>当前资料</h2><p class="prose">游戏版本：${esc(meta.version)}\n更新时间：${esc(new Date(meta.updated).toLocaleString(getLocale()))}</p></div><div class="panel"><h2>来源说明</h2><p class="prose">角色、武器、武器投影、声骸、合鸣与材料由 Arikatsu/WutheringWaves_Data 固定提交的游戏原始配置直接生成。图片沿用本站已有本地快照，原图片来源为 nanoka。《鸣潮》相关文字、数据、角色形象、图片及其他游戏素材的版权归库洛游戏（KURO GAMES）所有。本站为非官方资料站，与库洛游戏无官方隶属关系；资料仅作游戏信息展示与交流。数据来源标注不改变游戏内容的版权归属。</p>${eligibleBetaVersions(betaRegistry).length?'<p class="prose">后续版本资料来自 nanoka 对应版本快照，具体效果以官方正式发布为准。</p>':''}<a class="button" href="${esc(meta.sourcePage)}" target="_blank" rel="noopener noreferrer">查看 GitHub 数据来源 ↗</a></div><div class="panel"><h2>收藏与视频</h2><p class="prose">收藏仅保存在当前浏览器，清理浏览器数据后会消失。点击配队视频链接可在 B站查看原视频。配队配置要求请以原视频为准。</p></div></div>`;}
 function favoritesPage(){
  const groups=Object.keys(names).map(kind=>({kind,rows:browseRows(kind).filter(d=>isFav(kind,d.id))})),valid=new Set(groups.flatMap(({kind,rows})=>rows.map(d=>kind+':'+d.id)));

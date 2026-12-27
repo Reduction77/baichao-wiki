@@ -17,14 +17,7 @@ https://reduction77.github.io/baichao-wiki/
 ```bash
 python3 tools/unpack_snapshot.py
 python3 tools/unpack_character_icons.py
-python3 tools/complete_character_data.py
-python3 tools/build_team_profiles.py
-python3 tools/build-training-catalog.py
-python3 tools/check_data.py
-node tools/test_core.mjs
-node tools/test_render.mjs
-node tools/test_versions.mjs
-node tools/test_beta_render.mjs
+python3 tools/build_release.py
 python3 -m http.server 8080 --directory web
 ```
 
@@ -37,15 +30,10 @@ python3 -m http.server 8080 --directory web
 ```bash
 python3 tools/unpack_snapshot.py
 python3 tools/unpack_character_icons.py
-python3 tools/import_github_archive.py
-python3 tools/check_data.py
-python3 tools/pack_github_archive.py
-git add snapshots/github-data
-git commit -m "Rebuild pinned GitHub archive"
-git push
+python3 tools/build_release.py --source-config tools/github_source.json
 ```
 
-首次生成会下载 GitHub 固定提交配置并保存输入文件 SHA256；后续使用 `.cache/arikatsu/<commit>/`。在 `#lab` 或当前快照的 `provenance.json` 查看完整来源、覆盖范围与核对结果。传入 `--compare --compare-snapshot <历史快照目录>` 可在独立生成后核对角色内容，核对不参与生成。
+首次生成会下载 GitHub 固定提交配置并保存输入文件 SHA256；后续使用 `.cache/arikatsu/<commit>/`。在 `#lab` 或当前快照的 `provenance.json` 查看完整来源、覆盖范围与核对结果。给 `tools/import_github_archive.py` 传入 `--compare --compare-snapshot <历史快照目录>` 可在独立生成后核对角色内容，核对不参与生成。
 
 Actions 手动勾选 `refresh_data` 会从同一固定提交重新生成资料，**不会自动切换到上游最新提交，也不会提交回仓库**。要更新游戏版本，必须核对上游正式服状态，并同步转换脚本、版本标记、条目范围和图片覆盖，再验证发布。
 
@@ -53,7 +41,13 @@ Actions 手动勾选 `refresh_data` 会从同一固定提交重新生成资料�
 
 ## 测试服与版本对比
 
-仅在有新版本预览时显示侧栏的版本对比入口。4.0 正式服更新已清理 3.8 和 4.0 系列的测试快照及其专用资源。旧预览链接会转到已收录的正式服条目。
+仅在有新版本预览时显示侧栏的版本对比入口。正式构建按游戏主次版本清理，资源热更新号和测试批次号不影响判断。正式服 4.0 会移除 4.0.0、4.0.0+2、4.0.3 及更早版本的预览目录、索引、审核清单、下载缓存和失去引用的图片。高版本批次和共用图片保留，版本差异由浏览器按需计算。英文包涉及过期预览时会从固定来源重建。若校验失败，工作区的原有资料保留。Pages 工作流只清理构建副本，仓库中的变更随本地正式更新提交。
+
+自动抓取取本站正式服与 Nanoka 正式服中较新的主次版本作为下限。手工导入也检查本站版本，提供 manifest 时同时检查上游版本。
+
+## 武器获取方式
+
+在 `web/data/weapon-acquisition.json` 按正式武器 ID 添加记录。填写公告链接 `source` 和 `zh`、`en` 两种语言的 `method`，可同时提供 `availability` 与 `requirements`。页面首次读取武器时合并为 `acquisition` 字段，缺少记录时隐藏。该文件独立于游戏快照，更新脚本不会覆盖它。
 
 ## 页面功能
 
@@ -84,7 +78,13 @@ python3 tools/import_github_archive.py --source-config .cache/candidate-source.j
 
 `--preview` 会生成独立候选目录、`candidate-index.json` 和 `provenance.json`，保留当前网站索引。报告列出新增角色、武器和声骸、字段差异与缺失图片。正式导入前需核对新增 ID，并补齐本地资源。范围配置中的 `excludedEchoIds` 记录 3.8 已存在且未收录的声骸配置，避免它们混入新版本差异。
 
-确认候选后将配置写入 `tools/github_source.json`，更新条目范围及本地图片，重新导入、检查、打包并提交。无需修改脚本内的版本常量。今汐旧试验链接保留历史固定提交，普通今汐页面随全站配置更新。
+确认候选、补齐收录范围、拼音和本地图片后，在已解包的工作区执行：
+
+```bash
+python3 tools/build_release.py --source-config .cache/candidate-source.json
+```
+
+脚本在临时目录导入候选、重建排序并打包原始资料，接着生成角色补充、定位、练度词典及语言包，完成校验和全部回归测试后才替换正式索引、来源配置和生成文件。旧入口 `import_github_archive.py` 正式导入也走这个流程。不要在应用补充后再次打包。检查 `git status`，一并核对快照分片、补充清单、测试服删除项和语言包。脚本不会提交或推送。
 
 Actions 手动运行新增 `check_upstream` 选项，默认核对上游并更新此次部署的核对时间；不切换正式服来源、不新增定时任务。检查器受 GitHub 网络及 API 配额影响，失败时不会发布该次构建。
 
@@ -113,6 +113,8 @@ Actions 手动运行新增 `check_upstream` 选项，默认核对上游并更新
 角色定位由 `tools/build_team_profiles.py` 从当前游戏快照的 tag 字段生成，保存在 `web/data/team-builder.json`，包含固定提交来源。配队用途另行补充布兰特、尤诺、千咲的主 C 定位，布兰特优先显示为主力输出；游戏原始标签不变。千咲主 C 配队明确标注 3+1 及以上要求，辅助用途不套用此门槛。67 个原始角色 ID 合并同名男女漂泊者为 63 个角色形态；漂泊者所有属性共用可用开关和跨队配额，同队不可重复选用。工作台定位与推荐目前覆盖正式服；不会以无定位的测试资料推断适配关系。
 
 推荐读取 `web/data/team-recommendations.json` 中有 B站来源的完整三人配队，不再按增益或体系标签拼接。单选主 C 或辅助可以双向推荐同队成员，选两人后只推荐同一条组合中的第三人；完整队伍不可用时不推荐其中的孤立候选。每条组合展示来源、作者、已知来源版本、配置待核实说明；旧版本教学和特定环境实战不代表当前最优。同一主 C 的不同体系独立记录，例如心的电磁队与同奏队。
+
+安娜（1213）的队伍、手法和攻略仅收录金铃子攻略组本人投稿。核对视频投稿账号后再填写 `up`，其他账号发布的合作稿不收录。此规则也适用于旧版内联视频。未确认合格来源时留空。其他角色的来源规则保持原样。
 
 维护推荐：在 `sources` 中填写真实 B站链接、作者、来源版本（未知填 null）、核对方式和日期，在 `teams` 中添加唯一 ID、三名角色的规范 ID、实际主 C 的 `mains`、体系、来源 ID、配置要求及参考类型；不要把未核实的共鸣链或武器条件写成低配保证。`coveredMains` 同步列出已覆盖的主 C。游戏资料刷新不会覆盖此人工维护配置。运行 `node tools/test_team_builder.mjs` 校验来源、角色、覆盖及匹配规则。
 

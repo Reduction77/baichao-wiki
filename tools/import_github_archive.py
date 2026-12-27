@@ -99,7 +99,18 @@ def new_echo_ids(phantoms,scope):
  return sorted({x['MonsterId'] for x in phantoms}-set(scope['echo'])-set(scope.get('excludedEchoIds',[])))
 
 def main():
- parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--compare',action='store_true');parser.add_argument('--compare-snapshot',type=pathlib.Path);parser.add_argument('--source-config',type=pathlib.Path,default=ROOT/'tools/github_source.json');parser.add_argument('--preview',action='store_true',help='Write candidate snapshot and report without changing the live index');args=parser.parse_args()
+ parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--compare',action='store_true');parser.add_argument('--compare-snapshot',type=pathlib.Path);parser.add_argument('--source-config',type=pathlib.Path,default=ROOT/'tools/github_source.json');parser.add_argument('--preview',action='store_true',help='Write candidate snapshot and report without changing the live index')
+ parser.add_argument('--staged',action='store_true',help=argparse.SUPPRESS)
+ args=parser.parse_args()
+ if not args.preview and not args.staged:
+  # Keep the existing command safe for maintainers using the old entry point.
+  from build_release import build_release
+  flags=['--compare'] if args.compare else []
+  if args.compare_snapshot:flags+=['--compare-snapshot',str(args.compare_snapshot.resolve())]
+  build_release(candidate=args.source_config,import_flags=flags)
+  return
+ if args.staged and not ROOT.name.startswith('.staging-release-'):
+  raise ValueError('Raw imports must run in an isolated release build')
  source=config(args.source_config);verify(source);commit=source['commit'];repo=source['repository']
  files={**FILES,**EXTRA};cache=ROOT/'.cache/arikatsu'/commit
  def load(pair):

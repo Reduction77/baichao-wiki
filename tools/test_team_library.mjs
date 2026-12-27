@@ -5,6 +5,19 @@ import {defaultState,recommend} from '../web/assets/team-builder-core.js';
 const read=async name=>JSON.parse(await fs.readFile(new URL('../web/data/'+name,import.meta.url)));
 const [config,legacy,profiles]=await Promise.all(['team-recommendations.json','teams.json','team-builder.json'].map(read));
 const library=mergeTeamLibrary(legacy,config),chars=new Map(profiles.characters.map(p=>[p.id,p]));
+// Check raw records before merging: a legacy override or duplicate URL must not
+// hide the actual uploader. Only Anna requires the group's own uploads.
+for(const t of [...config.teams,...config.guides,...legacy,...library]){
+ if(!t.characters.map(String).includes('1213'))continue;
+ const vids=[...(t.videos||[]),...(t.sourceIds||[]).map(id=>config.sources[id]),
+  ...(t.references||[]).map(r=>config.sources[r.sourceId]),...videoReferences(t,config.sources)];
+ assert(vids.length,'Anna requires a verified video');
+ for(const v of vids){
+  assert.equal(v.up,'金铃子攻略组','Anna only accepts videos published by 金铃子攻略组');
+  assert.match(v.url,/^https:\/\/www\.bilibili\.com\/video\/BV[A-Za-z0-9]{10}\/?$/);
+  assert(!v.url.includes('BV1AoSKzAEFU'),'Exclude the collaboration uploaded by 叫我棉被');
+ }
+}
 const signatures=new Set();
 for(const t of library){
  const ids=t.characters.map(String);assert(ids.every(id=>chars.has(id)));
@@ -51,6 +64,8 @@ assert(!config.teams.some(t=>t.sourceIds.includes('BV125UQByEeT')));
 for(const bv of ['BV1B6Y86AEGU','BV1E7Awz8Evn']){assert(config.guides.some(g=>g.references.some(r=>r.sourceId===bv)));assert(!config.teams.some(t=>t.sourceIds.includes(bv)));}
 for(const [ids,bv] of [
  [['1203','1205','1503'],'BV1ZE4m1R7i2'],
+ [['1412','1411','1505'],'BV15Uw6zfEdz'],
+ [['1412','1411','1209'],'BV15Uw6zfEdz'],
  [['1511','1308','1505'],'BV14wEJ6EEhS'],
  [['1511','1308','1209'],'BV14wEJ6EEhS'],
  [['1410','1405','1505'],'BV1jNpizKEjG'],

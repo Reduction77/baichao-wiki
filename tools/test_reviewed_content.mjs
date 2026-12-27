@@ -12,7 +12,8 @@ async function open(route){location.hash=route;await win.hashchange();const html
 const read=async file=>JSON.parse(await fs.readFile(path.join(web,'data',file),'utf8'));
 const meta=await read('index.json'),registry=await read('beta/index.json');
 assert.equal(registry.releasedGameVersion,meta.provenance.gameVersion);
-assert(!registry.versions.some(v=>v.gameVersion.startsWith('4.0.')));
+const {eligibleBetaVersions}=await import('../web/assets/versions.js');
+assert.equal(eligibleBetaVersions(registry).length,registry.versions.length,'Invalid or released preview in the published index');
 const notice=await read('../../tools/data/echo-name-notice.json');
 const echoes=await read(meta.snapshot+'/echo.json');
 const newEchoes=[...Array.from({length:21},(_,i)=>String(6000226+i)),'6000252','6010197','6010234','6010236'];
@@ -56,7 +57,7 @@ html=await open('#character/1512');events.click({target:{closest:()=>({dataset:{
 html=await open('#weapon/21030076');assert(html.includes('安魂'));assert(html.includes('重击造成治疗时'));assert(html.includes('落梦归魂'));assert(html.includes('30秒'));assert(!html.includes('Stay tuned'));assert(!html.includes('资料尚未完善'));assert(!html.includes('{7}'));
 events.change({target:{dataset:{control:'refine'},value:'5'}});assert(nodes.get('#detail-content').innerHTML.includes('48%'));assert(!nodes.get('#detail-content').innerHTML.includes('{7}'));
 for(const ident of ['6000145','6010052','390180010','391070105','391077024','391080003'])await open('#echo/'+ident);
-html=await open('#character/1312');assert(html.includes('下落攻击耐力消耗'));assert(!html.includes('普攻·解伞形·旋雷破第二段伤害'));assert(!html.includes('#beta/1312'));
-html=await open('#weapon/21020107');assert(html.includes('未拥有并获得同奏'));assert(html.includes('100点'));assert(!html.includes('#beta-weapon/21020107'));
+html=await open('#character/1312');assert(html.includes('下落攻击耐力消耗'));assert(!html.includes('普攻·解伞形·旋雷破第二段伤害'));assert(!html.includes('#beta/1312?version=4.0.'));
+html=await open('#weapon/21020107');assert(html.includes('未拥有并获得同奏'));assert(html.includes('100点'));assert(!html.includes('#beta-weapon/21020107?version=4.0.'));
 events.change({target:{dataset:{control:'skillLevel'},value:'10'}});html=await open('#character/1508');assert(html.includes('17.45%*8'));events.change({target:{dataset:{control:'skillLevel'},value:'1'}});assert(nodes.get('main').innerHTML.includes('8.78%*8'));
 console.log('Reviewed content passed: released Lily/Lullaby routes and text, local materials, five refinements, 4.0 release details and all 25 new Echoes, hidden released beta cards, corrected Suoming and merged weapon effects.');

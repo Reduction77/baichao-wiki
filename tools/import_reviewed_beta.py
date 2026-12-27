@@ -7,6 +7,7 @@ All published content is local; input digests are retained in the registry.
 import argparse, copy, concurrent.futures, datetime, hashlib, json, pathlib, re, subprocess
 from sync_data import image_url
 from echo_names import apply_notice
+from beta_versions import SNAPSHOT_VERSION, eligible_versions, released_version
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 VERSION=None
@@ -14,7 +15,6 @@ CHAR_FIELDS=['id','rarity','weapon','element','tag','name','desc','icon','backgr
 WEAPON_FIELDS=['id','rarity','type','name','desc','icon','stats','effect','effect_name','param','ascensions','skin']
 ECHO_FIELDS=['id','rarity','name','icon','code','type','intensity','intensity_code','place','skill','group','phantom']
 FIELDS={'character':CHAR_FIELDS,'weapon':WEAPON_FIELDS,'echo':ECHO_FIELDS}
-SNAPSHOT_VERSION = re.compile(r'(\d+)\.(\d+)\.(\d+)(?:\+(\d+))?')
 def reviewed_entries(version):
  return json.loads((ROOT/'tools/data/reviewed-beta.json').read_text(encoding='utf-8'))[version]
 INFO=['birth','sex','country','influence','cv_name_cn','cv_name_jp','cv_name_en','cv_name_ko']
@@ -31,6 +31,9 @@ def main():
  manifest=json.loads(args.manifest.read_text(encoding='utf-8-sig'))['ww'] if args.manifest else None
  if manifest and VERSION not in manifest['available']:raise ValueError('Requested version not available in source manifest')
  web=ROOT/'web';meta=json.loads((web/'data/index.json').read_text(encoding='utf-8'));folder=web/'data'/meta['snapshot'];digests={}
+ local=released_version(meta)
+ if not eligible_versions([VERSION],manifest['live'] if manifest else local,local):
+  raise ValueError('Preview must be newer than both the local and upstream release')
  def read(kind,ident=None,locale='zh'):
   tail=f'{kind}__{ident}' if ident else kind;path=args.source_dir/f'ww__{VERSION}__{locale}__{tail}.json';body=path.read_bytes()
   url=f'https://static.nanoka.cc/ww/{VERSION}/{locale}/{kind}'+(f'/{ident}' if ident else '')+'.json'
@@ -130,7 +133,11 @@ def main():
  info={'gameVersion':VERSION,'channel':'beta','directory':f'data/beta/{VERSION}/','source':f'https://static.nanoka.cc/ww/{VERSION}/','characters':list(records['character']),'weapons':list(records['weapon']),'echoes':list(records.get('echo',{})),'index':indexes['character'],'weaponIndex':indexes['weapon'],'echoIndex':indexes.get('echo',{}),'images':images,'missingImages':sorted(missing),'languageFile':language_file,'inputSha256':digests}
  info['echoGroups']={key:g['name'] for d in records.get('echo',{}).values() for key,g in d['group'].items()}
  registry['checkedAt']=datetime.datetime.now(datetime.timezone.utc).isoformat();registry['versions']=[x for x in registry['versions'] if x['gameVersion']!=VERSION]+[info]
- registry['sources'][0].update({'live':manifest['live'] if manifest else registry['sources'][0]['live'],'available':manifest['available'] if manifest else list(dict.fromkeys([*registry['sources'][0]['available'],VERSION]))});write(web/'data/beta/index.json',registry)
+ record=registry['sources'][0]
+ available=manifest['available'] if manifest else list(dict.fromkeys([*record['available'],VERSION]))
+ live=manifest['live'] if manifest else record['live']
+ record['available']=[record['live'],*eligible_versions(available,live,local)]
+ write(web/'data/beta/index.json',registry)
  print('Reviewed '+VERSION+' archive:',len(records['character']),'characters,',len(records['weapon']),'weapons;',len(images),'local images;',len(missing),'unavailable images;',len(texts),'English strings')
 
 if __name__=='__main__':main()

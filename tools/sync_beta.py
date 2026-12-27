@@ -3,23 +3,12 @@
 import argparse
 import concurrent.futures
 import json
-import re
 import subprocess
 import sys
 
-from import_reviewed_beta import ROOT, SNAPSHOT_VERSION, reviewed_entries
+from import_reviewed_beta import ROOT, reviewed_entries
+from beta_versions import eligible_versions, released_version
 from sync_data import BASE, fetch
-
-
-def series(version):
-    if not (re.fullmatch(r'\d+\.\d+', version) or SNAPSHOT_VERSION.fullmatch(version)):
-        raise ValueError(f'Invalid game version: {version}')
-    return tuple(map(int, version.split('.')[:2]))
-
-
-def eligible_versions(available, live):
-    return sorted((v for v in available if SNAPSHOT_VERSION.fullmatch(v) and series(v) > series(live)),
-                  key=lambda v: tuple(map(int, SNAPSHOT_VERSION.fullmatch(v).groups(default='0'))))
 
 
 def main():
@@ -29,7 +18,8 @@ def main():
     args = parser.parse_args()
     manifest = fetch(BASE + '/manifest.json')
     game = manifest['ww']
-    versions = eligible_versions(game['available'], game['live'])
+    local = released_version(json.loads((ROOT / 'web/data/index.json').read_bytes()))
+    versions = eligible_versions(game['available'], game['live'], local)
     if args.version and args.version not in versions:
         parser.error('Requested version is not an available preview')
     if args.version:

@@ -30,3 +30,5 @@ web/assets/github-media/
 
 !web/data/training-catalog.json
 !web/data/training-templates.json
+!web/data/weapon-acquisition.json
+/.staging-release-*/
